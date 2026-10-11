@@ -26,7 +26,7 @@ Thank you for considering contributing to RescuePulse! We welcome contributions 
 - Keep functions focused and readable
 
 ### Development Setup
-1. Clone the repository: `git clone https://github.com/your-username/RescuePulse.git`
+1. Clone the repository: `git clone https://github.com/asifahamed-ece/RescuePulse.git`
 2. Review the [project README](./README.md) and [PlatformIO configuration](./Rescue_Pulse_PIO/platformio.ini) for build configuration and dependency information.
 3. Set up your development environment as per the hardware requirements
 
