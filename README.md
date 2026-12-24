@@ -101,50 +101,42 @@ no cloud dependency.
 
 ## Live Demo
 
-All photographs below are real captures from the running prototype. Images are cropped to a uniform
-ratio and captioned by `scripts/make_gallery.py` so every row aligns at any viewport width.
+All photographs below are real captures from the running prototype. Images are cropped to two card
+sizes and titled by `scripts/make_gallery.py`, so every row lines up at any viewport width.
 
-### Direction of Arrival
+### Display Readouts
 
 <div align="center">
-  <img src="assets/gallery/doa-left.jpg" alt="Siren detected on the left: the ST7735S panel reads SIREN, LEFT, FROM LEFT, C:80% Lag:-4, with per-channel RMS bars." width="250"/>
-  <img src="assets/gallery/doa-centre.jpg" alt="Siren detected head-on: the ST7735S panel reads SIREN, CENTER, FRONT/BACK, C:96% Lag:1, with per-channel RMS bars." width="250"/>
-  <img src="assets/gallery/doa-right.jpg" alt="Siren detected on the right: the ST7735S panel reads SIREN, RIGHT, FROM RIGHT, C:94% Lag:6, with per-channel RMS bars." width="250"/>
+  <img src="assets/gallery/doa-left.jpg" alt="Siren detected on the left: the ST7735S panel reads SIREN, LEFT, FROM LEFT, C:80% Lag:-4, with per-channel RMS bars." width="260"/>
+  <img src="assets/gallery/doa-centre.jpg" alt="Siren detected head-on: the ST7735S panel reads SIREN, CENTER, FRONT/BACK, C:96% Lag:1, with per-channel RMS bars." width="260"/>
+  <img src="assets/gallery/doa-right.jpg" alt="Siren detected on the right: the ST7735S panel reads SIREN, RIGHT, FROM RIGHT, C:94% Lag:6, with per-channel RMS bars." width="260"/>
+  <img src="assets/gallery/display-boot.jpg" alt="Boot display showing startup status and initialization on the 128 by 128 ST7735S panel." width="260"/>
+  <img src="assets/gallery/traffic-demo.jpg" alt="Traffic noise, no siren: the ST7735S panel reads NOISE DET., TRAFFIC, Conf: 89%, Non-Emergency, with per-channel RMS bars." width="260"/>
 </div>
 
-*Three live verdicts from a single siren, moved around the microphone pair. `Lag` is the TDOA
-cross-correlation peak in samples; its sign and magnitude select the lane.*
+*Three live verdicts from a single siren, moved around the microphone pair, then the boot screen and a
+live traffic-noise detection. `Lag` is the TDOA cross-correlation peak in samples; its sign and
+magnitude select the lane.*
 
 ### Traffic Light Response
 
 <div align="center">
-  <img src="assets/gallery/display-boot.jpg" alt="Boot display showing startup status and initialization on the 128 by 128 ST7735S panel." width="320"/>
-  <img src="assets/gallery/traffic-demo.jpg" alt="Traffic-noise demonstration showing real-time siren detection and direction of arrival." width="320"/>
+  <img src="assets/gallery/bench-normal.jpg" alt="MODE_NORMAL: the three-lane array cycling on a standard green to yellow to red sequence, and the panel reads TRAFFIC, Conf: 91%, Non-Emergency." width="410"/>
+  <img src="assets/gallery/bench-left.jpg" alt="Siren on the left: the left lane held green and the panel reads SIREN, LEFT, FROM LEFT." width="410"/>
+  <img src="assets/gallery/bench-centre.jpg" alt="Siren in front: the centre lane held green and the panel reads SIREN, CENTER, FRONT/BACK." width="410"/>
+  <img src="assets/gallery/bench-right.jpg" alt="Siren on the right: the right lane held green and the panel reads SIREN, RIGHT, FROM RIGHT." width="410"/>
 </div>
 
-<div align="center">
-  <img src="assets/gallery/bench-normal.jpg" alt="MODE_NORMAL: the three-lane array cycling on a standard green to yellow to red sequence." width="430"/>
-  <img src="assets/gallery/bench-left.jpg" alt="SIREN ON LEFT: the left lane held green and the panel reads TRAFFIC, Cont: 1 Left." width="430"/>
-</div>
-
-<div align="center">
-  <img src="assets/gallery/bench-centre.jpg" alt="SIREN ON CENTRE: the centre lane held green and the panel reads TRAFFIC, Cont: 1 Center." width="430"/>
-  <img src="assets/gallery/bench-right.jpg" alt="SIREN ON RIGHT: the right lane held green and the panel reads TRAFFIC, Cont: 1 Right." width="430"/>
-</div>
-
-*Top: the controller at boot in `MODE_NORMAL`, then a live traffic-noise detection. The four bench
-shots show the whole build — nine-lamp GPIO array, ST7735S panel and multimeter on the lamp rail —
-responding to a siren presented on each lane in turn.*
+*First the controller in `MODE_NORMAL`, then a siren presented on each lane in turn. The four bench
+shots show the whole build — nine-lamp GPIO array, ST7735S panel and multimeter on the lamp rail.*
 
 ### Model Training
 
 <div align="center">
-  <img src="assets/gallery/confusion-matrix.jpg" alt="Confusion matrix for the siren versus noise classifier." width="330"/>
-  <img src="assets/gallery/model-summary.jpg" alt="Keras model summary listing each layer's output shape and parameter count." width="430"/>
-</div>
-
-<div align="center">
-  <img src="assets/gallery/training-curves.jpg" alt="Training curves for loss and accuracy across epochs." width="900"/>
+  <img src="assets/gallery/model-summary.jpg" alt="Keras model summary listing each layer's output shape and parameter count." width="410"/>
+  <img src="assets/gallery/confusion-matrix.jpg" alt="Confusion matrix for the siren versus noise classifier: 1204 noise and 1106 siren clips right, 46 noise and 39 siren clips wrong." width="410"/>
+  <img src="assets/gallery/training-accuracy.jpg" alt="Training and validation accuracy across epochs." width="410"/>
+  <img src="assets/gallery/training-loss.jpg" alt="Training and validation loss across epochs." width="410"/>
 </div>
 
 *The confusion matrix and the Keras `model.summary()` capture come from `scripts/train_model.py`; the
