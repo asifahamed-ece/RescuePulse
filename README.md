@@ -47,7 +47,7 @@ no cloud dependency.
 
 ## System Architecture
 
-![Firmware pipeline on the ESP32-S3: audio_capture on core 0 fills a double buffer from two I2S microphones; inference on core 1 checks loudness, finds the direction, extracts MFCCs, runs the INT8 CNN and takes a 3 of 4 vote; queues carry the result to traffic_ctrl on core 1 and ui_display on core 0.](assets/architecture.svg)
+![Firmware pipeline on the ESP32-S3, with arrows that move in the direction of flow: audio_capture on core 0 fills a double buffer from two I2S microphones; inference on core 1 checks loudness, finds the direction, extracts MFCCs, runs the INT8 CNN and takes a 3 of 4 vote; queues carry the result to traffic_ctrl on core 1 and ui_display on core 0.](assets/architecture.svg)
 
 *Dual-core execution path: capture on core 0, inference and traffic control on core 1. Nothing leaves the chip.*
 
@@ -205,7 +205,7 @@ The I2S peripheral captures 32-bit interleaved stereo slots at 16,000 Hz. The ca
 
 ### 2. Time Difference of Arrival (TDOA)
 
-![Direction from two microphones: the nearer one hears the siren first, three windows per block are cross-correlated over lags from -32 to +32 samples, and the peak lag gives left (below -2), centre (-2 to +2) or right (above +2).](assets/tdoa-doa.svg)
+![Animated direction diagram. A siren moves from left to centre to right: the nearer one hears the siren first, three windows per block are cross-correlated over lags from -32 to +32 samples, and the peak lag gives left (below -2), centre (-2 to +2) or right (above +2).](assets/tdoa-doa.svg)
 
 Sound propagation delay $\Delta t$ between the two microphones separated by distance $d$ is estimated by computing normalized cross-correlation:
 

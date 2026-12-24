@@ -5,8 +5,18 @@
 <desc id="d">Three windows of 1,088 samples are cut from each 16,640 sample block and the left and right microphones are correlated over lags from minus 32 to plus 32 samples. A peak below minus 2 means left, above plus 2 means right, and anything between is centre. Peaks logged on the board were minus 4 for left, minus 1 to 0 for centre and plus 5 for right.</desc>
 <style>
 .b{font-weight:600}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
-.bg{fill:#ffffff}.ink{fill:#16181d}.mut{fill:#5b6370}.red{fill:#c62828}.box{fill:#ffffff;stroke:#3b414b;stroke-width:1.1}.lane{fill:#f4f5f7}.ln{fill:none;stroke:#16181d;stroke-width:1.2}.dash{fill:none;stroke:#5b6370;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#c9ced6;stroke-width:1}.rl{fill:none;stroke:#c62828;stroke-width:1.6}.rb{fill:#fdeeee;stroke:#c62828;stroke-width:1.1}.G{fill:#2e8b57}.Y{fill:#e3a008}.R{fill:#c62828}.R2{fill:#e9b9b9}.ah{fill:#16181d}.ar{fill:#c62828}.am{fill:#5b6370}.t1{fill:#dfe3e9;stroke:#3b414b;stroke-width:1}.on{fill:#ffffff}.band{fill:#eceef1}.inkY{fill:#16181d}.inkL{fill:#16181d}
-@media (prefers-color-scheme:dark){.bg{fill:#14171c}.ink{fill:#e8eaee}.mut{fill:#a2a9b5}.red{fill:#ff8a80}.box{fill:#1b1f26;stroke:#8b93a1;stroke-width:1.1}.lane{fill:#1f242c}.ln{fill:none;stroke:#e8eaee;stroke-width:1.2}.dash{fill:none;stroke:#a2a9b5;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#3a414d;stroke-width:1}.rl{fill:none;stroke:#ff8a80;stroke-width:1.6}.rb{fill:#3a2022;stroke:#ff8a80;stroke-width:1.1}.G{fill:#3fa66c}.Y{fill:#e3a008}.R{fill:#d64545}.R2{fill:#5a2e31}.ah{fill:#e8eaee}.ar{fill:#ff8a80}.am{fill:#a2a9b5}.t1{fill:#39414e;stroke:#8b93a1;stroke-width:1}.on{fill:#ffffff}.band{fill:#262c35}.inkL{fill:#16181d}}
+.bg{fill:#ffffff}.ink{fill:#16181d}.mut{fill:#5b6370}.red{fill:#c62828}.box{fill:#ffffff;stroke:#3b414b;stroke-width:1.1}.lane{fill:#f4f5f7}.ln{fill:none;stroke:#16181d;stroke-width:1.2}.dash{fill:none;stroke:#5b6370;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#c9ced6;stroke-width:1}.rl{fill:none;stroke:#c62828;stroke-width:1.6}.rb{fill:#fdeeee;stroke:#c62828;stroke-width:1.1}.G{fill:#2e8b57}.Y{fill:#e3a008}.R{fill:#c62828}.R2{fill:#e9b9b9}.ah{fill:#16181d}.ar{fill:#c62828}.am{fill:#5b6370}.t1{fill:#dfe3e9;stroke:#3b414b;stroke-width:1}.on{fill:#ffffff}.band{fill:#eceef1}.inkY{fill:#16181d}.off{opacity:0}.hit{fill:#c62828;opacity:0}.w{vector-effect:non-scaling-stroke}.dim{fill:none;stroke:#9aa1ad;stroke-width:1}.inkL{fill:#16181d}
+@media (prefers-color-scheme:dark){.bg{fill:#14171c}.ink{fill:#e8eaee}.mut{fill:#a2a9b5}.red{fill:#ff8a80}.box{fill:#1b1f26;stroke:#8b93a1;stroke-width:1.1}.lane{fill:#1f242c}.ln{fill:none;stroke:#e8eaee;stroke-width:1.2}.dash{fill:none;stroke:#a2a9b5;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#3a414d;stroke-width:1}.rl{fill:none;stroke:#ff8a80;stroke-width:1.6}.rb{fill:#3a2022;stroke:#ff8a80;stroke-width:1.1}.G{fill:#3fa66c}.Y{fill:#e3a008}.R{fill:#d64545}.R2{fill:#5a2e31}.ah{fill:#e8eaee}.ar{fill:#ff8a80}.am{fill:#a2a9b5}.t1{fill:#39414e;stroke:#8b93a1;stroke-width:1}.on{fill:#ffffff}.band{fill:#262c35}.dim{fill:none;stroke:#5b6472;stroke-width:1}.hit{fill:#ff8a80;opacity:0}.inkL{fill:#16181d}}
+@keyframes w1{0%,0.0%{transform:scale(0.080);opacity:0}0.6%{opacity:1}11.1%{transform:scale(2.120);opacity:.35}12.0%,to{transform:scale(2.120);opacity:0}}
+@keyframes w2{0%,2.0%{transform:scale(0.114);opacity:0}2.6%{opacity:1}13.1%{transform:scale(3.029);opacity:.35}14.0%,to{transform:scale(3.029);opacity:0}}
+@keyframes w3{0%,4.0%{transform:scale(0.200);opacity:0}4.6%{opacity:1}15.1%{transform:scale(5.300);opacity:.35}16.0%,to{transform:scale(5.300);opacity:0}}
+@keyframes scene{0%{opacity:0}1%,32.3%{opacity:1}33.3%,to{opacity:0}}
+@keyframes near{0%,5.7%{opacity:0}6.3%,to{opacity:1}}
+@keyframes far{0%,10.8%{opacity:0}11.4%,to{opacity:1}}
+@keyframes res{0%,23.4%{opacity:0}24.6%,32.3%{opacity:1}33.3%,to{opacity:0}}
+@keyframes slide{0%,33%{transform:translateX(-12.94px)}70%,97%{transform:translateX(12.94px)}to{transform:translateX(-12.94px)}}
+@keyframes cur{0%,33%{transform:translateX(0);opacity:0}34%{opacity:1}69%{opacity:1}70%{transform:translateX(870.4px);opacity:0}to{transform:translateX(870.4px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){.sc{animation:scene 18s linear infinite}.res{animation:res 18s linear infinite}.w1{animation:w1 18s linear infinite}.w2{animation:w2 18s linear infinite}.w3{animation:w3 18s linear infinite}.near{animation:near 18s linear infinite}.far{animation:far 18s linear infinite}.sC,.sC *{animation-delay:-12s}.sR,.sR *{animation-delay:-6s}.slide{animation:slide 6s linear infinite}.cur{animation:cur 6s linear infinite}}
 </style>
 <defs><marker id="k" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="ah"/></marker><marker id="r" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="ar"/></marker><marker id="g" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="am"/></marker></defs>
 <rect x="0" y="0" width="960" height="540" class="bg"/>
@@ -17,54 +27,109 @@
 <text x="24" y="92" font-size="13" class="red b">a</text>
 <text x="38" y="92" font-size="13" class="ink b">Sound reaches one mic first</text>
 <rect x="24" y="102" width="290" height="190" class="lane"/>
-<path d="M101.6 143.6A40 40 0 0 1 67.6 177.6" class="dash"/>
-<path d="M131.3 147.7A70 70 0 0 1 71.7 207.3" class="dash"/>
-<path d="M161.0 151.9A100 100 0 0 1 75.9 237.0" class="dash"/>
-<circle cx="62" cy="138" r="6" class="R"/>
-<text x="74" y="128" font-size="12" class="red b">Siren</text>
+<clipPath id="pa"><rect x="24" y="102" width="290" height="190"/></clipPath>
 <circle cx="120" cy="232" r="9" class="box"/>
 <circle cx="120" cy="232" r="3" class="ink"/>
 <text x="120" y="260" font-size="12" class="ink" text-anchor="middle">Left mic</text>
 <circle cx="240" cy="232" r="9" class="box"/>
 <circle cx="240" cy="232" r="3" class="ink"/>
 <text x="240" y="260" font-size="12" class="ink" text-anchor="middle">Right mic</text>
-<path d="M67 145L114 223" class="ln" marker-end="url(#k)"/>
-<path d="M70 143L231 225" class="ln" marker-end="url(#k)"/>
-<text x="164" y="164" font-size="11.5" class="mut">longer path,</text>
-<text x="164" y="179" font-size="11.5" class="mut">arrives later</text>
+<g class="sc sL">
+<g clip-path="url(#pa)"><g transform="translate(62 138)">
+<path d="M99.0 13.9A100 100 0 0 1 13.9 99.0" class="dash w w1"/>
+<path d="M69.3 9.7A70 70 0 0 1 9.7 69.3" class="dash w w2"/>
+<path d="M39.6 5.6A40 40 0 0 1 5.6 39.6" class="dash w w3"/>
+</g></g>
+<path d="M66.726 145.659L113.699 221.788" class="ln" marker-end="url(#k)"/>
+<path d="M69.9584 142.203L229.389 226.396" class="ln" marker-end="url(#k)"/>
+<circle cx="62" cy="138" r="6" class="R"/>
+<text x="74" y="128" font-size="12" class="red b">Siren</text>
+<text x="172" y="150" font-size="11.5" class="mut">longer path,</text>
+<text x="172" y="165" font-size="11.5" class="mut">arrives later</text>
+<circle cx="120" cy="232" r="9" class="hit near"/>
+<circle cx="240" cy="232" r="9" class="hit far"/>
+</g>
+<g class="sc sC off">
+<g clip-path="url(#pa)"><g transform="translate(180 128)">
+<path d="M90.6 42.3A100 100 0 0 1 -90.6 42.3" class="dash w w1"/>
+<path d="M63.4 29.6A70 70 0 0 1 -63.4 29.6" class="dash w w2"/>
+<path d="M36.3 16.9A40 40 0 0 1 -36.3 16.9" class="dash w w3"/>
+</g></g>
+<path d="M175.502 135.796L125.997 221.606" class="ln" marker-end="url(#k)"/>
+<path d="M184.498 135.796L234.003 221.606" class="ln" marker-end="url(#k)"/>
+<circle cx="180" cy="128" r="6" class="R"/>
+<text x="192" y="122" font-size="12" class="red b">Siren</text>
+<text x="180" y="200" font-size="11.5" class="mut" text-anchor="middle">same distance,</text>
+<text x="180" y="215" font-size="11.5" class="mut" text-anchor="middle">same moment</text>
+<circle cx="120" cy="232" r="9" class="hit near"/>
+<circle cx="240" cy="232" r="9" class="hit near"/>
+</g>
+<g class="sc sR off">
+<g clip-path="url(#pa)"><g transform="translate(276 138)">
+<path d="M-13.9 99.0A100 100 0 0 1 -99.0 13.9" class="dash w w1"/>
+<path d="M-9.7 69.3A70 70 0 0 1 -69.3 9.7" class="dash w w2"/>
+<path d="M-5.6 39.6A40 40 0 0 1 -39.6 5.6" class="dash w w3"/>
+</g></g>
+<path d="M268.291 142.645L130.278 225.807" class="ln" marker-end="url(#k)"/>
+<path d="M272.781 146.405L244.292 220.794" class="ln" marker-end="url(#k)"/>
+<circle cx="276" cy="138" r="6" class="R"/>
+<text x="264" y="128" font-size="12" class="red b" text-anchor="end">Siren</text>
+<text x="166" y="150" font-size="11.5" class="mut" text-anchor="end">longer path,</text>
+<text x="166" y="165" font-size="11.5" class="mut" text-anchor="end">arrives later</text>
+<circle cx="120" cy="232" r="9" class="hit far"/>
+<circle cx="240" cy="232" r="9" class="hit near"/>
+</g>
 <text x="169" y="284" font-size="11" class="mut" text-anchor="middle">top view, not to scale</text>
 <text x="338" y="92" font-size="13" class="red b">b</text>
 <text x="352" y="92" font-size="13" class="ink b">Three windows from every 1.04 s block</text>
 <rect x="338" y="102" width="598" height="190" class="lane"/>
-<text x="350" y="146" font-size="12" class="ink">Left</text>
-<rect x="402" y="130" width="516" height="24" class="box"/>
-<rect x="514.131" y="130" width="33.7385" height="24" class="R"/>
-<rect x="643.131" y="130" width="33.7385" height="24" class="R"/>
-<rect x="772.131" y="130" width="33.7385" height="24" class="R"/>
-<text x="350" y="186" font-size="12" class="ink">Right</text>
-<rect x="402" y="170" width="516" height="24" class="box"/>
-<rect x="515.123" y="170" width="31.7538" height="24" class="R"/>
-<rect x="644.123" y="170" width="31.7538" height="24" class="R"/>
-<rect x="773.123" y="170" width="31.7538" height="24" class="R"/>
-<text x="531" y="123" font-size="11.5" class="mut" text-anchor="middle">25%</text>
-<text x="660" y="123" font-size="11.5" class="mut" text-anchor="middle">50%</text>
-<text x="789" y="123" font-size="11.5" class="mut" text-anchor="middle">75%</text>
-<path d="M402 212L918 212" class="hair"/>
-<text x="402" y="228" font-size="11.5" class="mut">0</text>
-<text x="918" y="228" font-size="11.5" class="mut" text-anchor="end">16,640 samples</text>
-<text x="350" y="254" font-size="12" class="mut">Left window 1,088 samples, right window 1,024: room for 65 lags (−32 to +32).</text>
-<text x="350" y="273" font-size="12" class="mut">DC offset removed, correlated with dsps_corr_f32, then the three results are added.</text>
+<text x="350" y="140" font-size="12" class="ink">Block</text>
+<rect x="402" y="126" width="516" height="20" class="box"/>
+<rect x="514.131" y="126" width="33.7385" height="20" class="R"/>
+<text x="531" y="120" font-size="11.5" class="mut" text-anchor="middle">25%</text>
+<rect x="643.131" y="126" width="33.7385" height="20" class="R"/>
+<text x="660" y="120" font-size="11.5" class="mut" text-anchor="middle">50%</text>
+<rect x="772.131" y="126" width="33.7385" height="20" class="R"/>
+<text x="789" y="120" font-size="11.5" class="mut" text-anchor="middle">75%</text>
+<text x="918" y="162" font-size="11.5" class="mut" text-anchor="end">16,640 samples</text>
+<path d="M643.131 146L440 178" class="dim"/>
+<path d="M676.869 146L880 178" class="dim"/>
+<text x="350" y="193" font-size="12" class="ink">Left mic</text>
+<rect x="440" y="178" width="440" height="22" class="box"/>
+<text x="660" y="193" font-size="11.5" class="mut" text-anchor="middle">1,088 samples, stays put</text>
+<text x="350" y="223" font-size="12" class="ink">Right mic</text>
+<g class="slide">
+<rect x="452.941" y="208" width="414.118" height="22" class="rb"/>
+<text x="660" y="223" font-size="11.5" class="mut" text-anchor="middle">1,024 samples, slides along it</text>
+</g>
+<text x="350" y="256" font-size="12" class="mut">One sample at a time from lag −32 to +32: 65 comparisons per window.</text>
+<text x="350" y="275" font-size="12" class="mut">DC offset removed, correlated with dsps_corr_f32, then the three results are added.</text>
 <text x="24" y="322" font-size="13" class="red b">c</text>
 <text x="38" y="322" font-size="13" class="ink b">The lag with the strongest match decides the side</text>
 <rect x="44.8" y="346" width="401.2" height="100" class="band"/>
-<rect x="446" y="346" width="68" height="100" class="rb"/>
+<rect x="446" y="346" width="68" height="100" class="box"/>
 <rect x="514" y="346" width="401.2" height="100" class="band"/>
+<rect x="44.8" y="346" width="401.2" height="100" class="rb res off sL"/>
+<rect x="446" y="346" width="68" height="100" class="rb res off sC"/>
+<rect x="514" y="346" width="401.2" height="100" class="rb res off sR"/>
 <text x="208" y="372" font-size="14" class="ink b" text-anchor="middle">LEFT</text>
 <text x="208" y="390" font-size="12" class="mut" text-anchor="middle">lag below −2</text>
 <text x="752" y="372" font-size="14" class="ink b" text-anchor="middle">RIGHT</text>
 <text x="752" y="390" font-size="12" class="mut" text-anchor="middle">lag above +2</text>
 <text x="480" y="364" font-size="13" class="ink b" text-anchor="middle">CENTRE</text>
 <text x="480" y="380" font-size="11.5" class="mut" text-anchor="middle">−2 to +2</text>
+<g class="res off sL">
+<text x="208" y="412" font-size="12" class="red b" text-anchor="middle">peak at −4</text>
+</g>
+<g class="res off sC">
+<text x="480" y="398" font-size="11.5" class="red b" text-anchor="middle">peak at −1</text>
+</g>
+<g class="res off sR">
+<text x="752" y="412" font-size="12" class="red b" text-anchor="middle">peak at +5</text>
+</g>
+<g class="cur off">
+<path d="M44.8 346L44.8 446" class="rl"/>
+</g>
 <path d="M44.8 446L915.2 446" class="ln"/>
 <path d="M44.8 446L44.8 454" class="ln"/>
 <path d="M58.4 446L58.4 450" class="ln"/>
