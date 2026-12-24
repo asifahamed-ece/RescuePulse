@@ -1,6 +1,6 @@
 <div align="left">
 
-<img src="assets/banner.svg" alt="Animated RescuePulse banner: the RESCUEPULSE wordmark wipes open from the left in a cyan-to-blue gradient above a two-tone emergency siren wail trace that draws itself across three rising-and-falling sweep cycles, while a cyan highlight sweeps the top bar, a green status dot pulses once per loop, and the LEFT, CENTER and RIGHT lane markers light in sequence beside the line ESP32-S3, 16 kHz stereo, zero cloud." width="820"/>
+<img src="assets/banner.svg" alt="RescuePulse: hears an emergency siren, finds its side, and turns that traffic lane green. ESP32-S3, two INMP441 microphones, INT8 CNN, no cloud." width="820"/>
 
 ![Edge AI](https://img.shields.io/badge/Edge_AI-TinyML-blue)
 ![ESP32-S3](https://img.shields.io/badge/MCU-ESP32--S3-green)
@@ -47,7 +47,7 @@ no cloud dependency.
 
 ## System Architecture
 
-![Animated three-lane architecture of the RescuePulse ESP32-S3 firmware: a stage rail across the top tracks MIC, I2S, DEINT, BUF, TDOA, MFCC, INT8, CNN and VOTE while a marker sweeps them. On core zero an audio capture task at priority five streams two INMP441 microphones into a 16 kilohertz I2S peripheral, de-interleaves the 32-bit slots, and fills a 133 kilobyte ping-pong buffer whose write head alternates every 1.04 seconds, with pulse rings on the capsules and scrolling traces. On core one an inference task at priority four meters AC RMS, gates on a 0.02 noise floor, estimates direction of arrival from a cross-correlation, extracts 13 MFCC coefficients, quantises to int8, runs a 108 kilobyte TFLite Micro network, and confirms a siren with a three-of-four majority vote. The verdict travels by queue to a traffic control task driving nine neon lamps and to a display task painting a 128 by 128 panel.](assets/architecture.svg)
+![Firmware pipeline on the ESP32-S3, with arrows that move in the direction of flow: audio_capture on core 0 fills a double buffer from two I2S microphones; inference on core 1 checks loudness, finds the direction, extracts MFCCs, runs the INT8 CNN and takes a 3 of 4 vote; queues carry the result to traffic_ctrl on core 1 and ui_display on core 0.](assets/architecture.svg)
 
 *Dual-core execution path: capture on core 0, inference and traffic control on core 1. Nothing leaves the chip.*
 
@@ -101,50 +101,42 @@ no cloud dependency.
 
 ## Live Demo
 
-All photographs below are real captures from the running prototype. Images are cropped to a uniform
-ratio and captioned by `scripts/make_gallery.py` so every row aligns at any viewport width.
+All photographs below are real captures from the running prototype. Images are cropped to two card
+sizes and titled by `scripts/make_gallery.py`, so every row lines up at any viewport width.
 
-### Direction of Arrival
+### Display Readouts
 
 <div align="center">
-  <img src="assets/gallery/doa-left.jpg" alt="Siren detected on the left: the ST7735S panel reads SIREN, LEFT, FROM LEFT, C:80% Lag:-4, with per-channel RMS bars." width="250"/>
-  <img src="assets/gallery/doa-centre.jpg" alt="Siren detected head-on: the ST7735S panel reads SIREN, CENTER, FRONT/BACK, C:96% Lag:1, with per-channel RMS bars." width="250"/>
-  <img src="assets/gallery/doa-right.jpg" alt="Siren detected on the right: the ST7735S panel reads SIREN, RIGHT, FROM RIGHT, C:94% Lag:6, with per-channel RMS bars." width="250"/>
+  <img src="assets/gallery/doa-left.jpg" alt="Siren detected on the left: the ST7735S panel reads SIREN, LEFT, FROM LEFT, C:80% Lag:-4, with per-channel RMS bars." width="260"/>
+  <img src="assets/gallery/doa-centre.jpg" alt="Siren detected head-on: the ST7735S panel reads SIREN, CENTER, FRONT/BACK, C:96% Lag:1, with per-channel RMS bars." width="260"/>
+  <img src="assets/gallery/doa-right.jpg" alt="Siren detected on the right: the ST7735S panel reads SIREN, RIGHT, FROM RIGHT, C:94% Lag:6, with per-channel RMS bars." width="260"/>
+  <img src="assets/gallery/display-boot.jpg" alt="Boot display showing startup status and initialization on the 128 by 128 ST7735S panel." width="260"/>
+  <img src="assets/gallery/traffic-demo.jpg" alt="Traffic noise, no siren: the ST7735S panel reads NOISE DET., TRAFFIC, Conf: 89%, Non-Emergency, with per-channel RMS bars." width="260"/>
 </div>
 
-*Three live verdicts from a single siren, moved around the microphone pair. `Lag` is the TDOA
-cross-correlation peak in samples; its sign and magnitude select the lane.*
+*Three live verdicts from a single siren, moved around the microphone pair, then the boot screen and a
+live traffic-noise detection. `Lag` is the TDOA cross-correlation peak in samples; its sign and
+magnitude select the lane.*
 
 ### Traffic Light Response
 
 <div align="center">
-  <img src="assets/gallery/display-boot.jpg" alt="Boot display showing startup status and initialization on the 128 by 128 ST7735S panel." width="320"/>
-  <img src="assets/gallery/traffic-demo.jpg" alt="Traffic-noise demonstration showing real-time siren detection and direction of arrival." width="320"/>
+  <img src="assets/gallery/bench-normal.jpg" alt="MODE_NORMAL: the three-lane array cycling on a standard green to yellow to red sequence, and the panel reads TRAFFIC, Conf: 91%, Non-Emergency." width="400"/>
+  <img src="assets/gallery/bench-left.jpg" alt="Siren on the left: the left lane held green and the panel reads SIREN, LEFT, FROM LEFT." width="400"/>
+  <img src="assets/gallery/bench-centre.jpg" alt="Siren in front: the centre lane held green and the panel reads SIREN, CENTER, FRONT/BACK." width="400"/>
+  <img src="assets/gallery/bench-right.jpg" alt="Siren on the right: the right lane held green and the panel reads SIREN, RIGHT, FROM RIGHT." width="400"/>
 </div>
 
-<div align="center">
-  <img src="assets/gallery/bench-normal.jpg" alt="MODE_NORMAL: the three-lane array cycling on a standard green to yellow to red sequence." width="430"/>
-  <img src="assets/gallery/bench-left.jpg" alt="SIREN ON LEFT: the left lane held green and the panel reads TRAFFIC, Cont: 1 Left." width="430"/>
-</div>
-
-<div align="center">
-  <img src="assets/gallery/bench-centre.jpg" alt="SIREN ON CENTRE: the centre lane held green and the panel reads TRAFFIC, Cont: 1 Center." width="430"/>
-  <img src="assets/gallery/bench-right.jpg" alt="SIREN ON RIGHT: the right lane held green and the panel reads TRAFFIC, Cont: 1 Right." width="430"/>
-</div>
-
-*Top: the controller at boot in `MODE_NORMAL`, then a live traffic-noise detection. The four bench
-shots show the whole build — nine-lamp GPIO array, ST7735S panel and multimeter on the lamp rail —
-responding to a siren presented on each lane in turn.*
+*First the controller in `MODE_NORMAL`, then a siren presented on each lane in turn. The four bench
+shots show the whole build — nine-lamp GPIO array, ST7735S panel and multimeter on the lamp rail.*
 
 ### Model Training
 
 <div align="center">
-  <img src="assets/gallery/confusion-matrix.jpg" alt="Confusion matrix for the siren versus noise classifier." width="330"/>
-  <img src="assets/gallery/model-summary.jpg" alt="Keras model summary listing each layer's output shape and parameter count." width="430"/>
-</div>
-
-<div align="center">
-  <img src="assets/gallery/training-curves.jpg" alt="Training curves for loss and accuracy across epochs." width="900"/>
+  <img src="assets/gallery/model-summary.jpg" alt="Keras model summary listing each layer's output shape and parameter count." width="400"/>
+  <img src="assets/gallery/confusion-matrix.jpg" alt="Confusion matrix for the siren versus noise classifier: 1204 noise and 1106 siren clips right, 46 noise and 39 siren clips wrong." width="400"/>
+  <img src="assets/gallery/training-accuracy.jpg" alt="Training and validation accuracy across epochs." width="400"/>
+  <img src="assets/gallery/training-loss.jpg" alt="Training and validation loss across epochs." width="400"/>
 </div>
 
 *The confusion matrix and the Keras `model.summary()` capture come from `scripts/train_model.py`; the
@@ -205,9 +197,9 @@ The I2S peripheral captures 32-bit interleaved stereo slots at 16,000 Hz. The ca
 
 ### 2. Time Difference of Arrival (TDOA)
 
-![Animated direction-of-arrival explainer in three neon zones: a top-down scene of two microphones and a siren source, a sixty-five bin cross-correlation histogram with a highlighted plus-or-minus-two dead zone, and a verdict card. On a twelve second loop the wavefronts arrive from the left, then head on, then from the right; the correlation peak snaps to bin 28, bin 31 and then bin 37; the wavefront rings pulse outward; and the verdict chip steps through amber source left, green source centre and red source right.](assets/tdoa-doa.svg)
+![Animated direction diagram. A siren moves from left to centre to right: the nearer one hears the siren first, three windows per block are cross-correlated over lags from -32 to +32 samples, and the peak lag gives left (below -2), centre (-2 to +2) or right (above +2).](assets/tdoa-doa.svg)
 
-Sound propagation delay $\Delta t$ between the two microphones separated by distance $d$ is estimated by computing normalized cross-correlation:
+Sound propagation delay $\Delta t$ between the two microphones separated by distance $d$ is estimated by cross-correlating the two channels, after removing the DC offset from each:
 
 $$R_{LR}(\tau) = \sum_{n} x_L[n + \tau] \cdot x_R[n]$$
 
@@ -216,7 +208,7 @@ Using the hardware-accelerated `dsps_corr_f32` routine from ESP-DSP:
 - **$\tau > +\text{threshold}$:** Right microphone received the wavefront first $\rightarrow$ **Source on RIGHT**.
 - **$|\tau| \le \text{threshold}$:** Frontal / equidistant arrival $\rightarrow$ **Source in CENTER**.
 
-Cross-correlation vectors are averaged across multiple windows to ensure stability in resonant environments.
+Cross-correlation vectors from three windows of each block are added together before the peak is picked, to ensure stability in resonant environments.
 
 ### 3. Acoustic Feature Extraction (MFCC)
 Inference is executed on the channel with higher RMS volume:
@@ -232,7 +224,7 @@ Inference is executed on the channel with higher RMS volume:
 
 ### Model Architecture (1D CNN)
 
-![Animated feature pipeline and network: six neon cards take raw PCM through pre-emphasis, framing into sixty-four windows, a short-time Fourier transform, a forty filter mel bank with log power and a discrete cosine transform, and int8 quantisation. Below, an activation sweeps left to right through a one-dimensional convolutional network, lighting each layer as it passes: the sixty-four by thirteen input spectrogram, the sixty-four and one hundred and twenty eight filter banks, global average pooling collapsing the time axis, the dense node grid and the two output nodes. The NOISE and SIREN output bars then step through confidences logged from the real device.](assets/mfcc-cnn.svg)
+![Features and network: a 1.04 second block becomes a 64 by 13 MFCC table, then passes three Conv1D layers, average pooling and two dense layers to give noise and siren scores.](assets/mfcc-cnn.svg)
 
 <details>
 <summary>Plain-text model architecture</summary>
@@ -294,7 +286,7 @@ messages stop unexpectedly.
 
 ### State Machine Transitions
 
-![Animated traffic state machine: a three-lane lamp array on the left steps through eight seconds of green, two seconds of yellow and two seconds of all-red clearance, then holds the right lane green in emergency mode while the centre mode card highlights in turn; a dashed fast path shows the clearance being skipped, and a timeline strip marks every phase against its real duration.](assets/traffic-fsm.svg)
+![Traffic light state machine: normal, clearance and emergency modes with their transitions, and the 30 second normal cycle drawn to scale with the GPIO pin of each lamp.](assets/traffic-fsm.svg)
 
 <details>
 <summary>Plain-text state machine diagram</summary>
@@ -414,11 +406,11 @@ RescuePulse/
 │   ├── quantize_model.py        # Post-training int8 TFLite quantization
 │   ├── gen_mfcc_test_vectors.py # C header generation for mathematical parity tests
 │   ├── make_gallery.py          # Crop/frame/title the README photo gallery
-│   ├── preview_svgs.py          # Render & statically validate the animated SVGs
+│   ├── preview_svgs.py          # Render & statically validate the SVGs
 │   └── create_gifs.py           # Build documentation GIFs from capture frames
-└── assets/                      # Schematics, animated SVGs, logs, and photos
+└── assets/                      # Schematics, SVGs, logs, and photos
     ├── gallery/                 # Generated, uniformly cropped README cards
-    ├── *.svg                    # Animated banner, architecture, DoA, CNN, FSM
+    ├── *.svg                    # Banner, architecture, DoA, CNN, FSM
     └── ESP32-S3-WROOM-N16R8-Pinout.pdf
 ```
 
