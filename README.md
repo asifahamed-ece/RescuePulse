@@ -207,7 +207,7 @@ The I2S peripheral captures 32-bit interleaved stereo slots at 16,000 Hz. The ca
 
 ![Animated direction diagram. A siren moves from left to centre to right: the nearer one hears the siren first, three windows per block are cross-correlated over lags from -32 to +32 samples, and the peak lag gives left (below -2), centre (-2 to +2) or right (above +2).](assets/tdoa-doa.svg)
 
-Sound propagation delay $\Delta t$ between the two microphones separated by distance $d$ is estimated by computing normalized cross-correlation:
+Sound propagation delay $\Delta t$ between the two microphones separated by distance $d$ is estimated by cross-correlating the two channels, after removing the DC offset from each:
 
 $$R_{LR}(\tau) = \sum_{n} x_L[n + \tau] \cdot x_R[n]$$
 
@@ -216,7 +216,7 @@ Using the hardware-accelerated `dsps_corr_f32` routine from ESP-DSP:
 - **$\tau > +\text{threshold}$:** Right microphone received the wavefront first $\rightarrow$ **Source on RIGHT**.
 - **$|\tau| \le \text{threshold}$:** Frontal / equidistant arrival $\rightarrow$ **Source in CENTER**.
 
-Cross-correlation vectors are averaged across multiple windows to ensure stability in resonant environments.
+Cross-correlation vectors from three windows of each block are added together before the peak is picked, to ensure stability in resonant environments.
 
 ### 3. Acoustic Feature Extraction (MFCC)
 Inference is executed on the channel with higher RMS volume:

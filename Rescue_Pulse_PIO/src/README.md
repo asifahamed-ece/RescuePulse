@@ -81,7 +81,7 @@ static volatile int s_rd = 0;
 ```
 
 ### 2. Time Difference of Arrival (TDOA) Direction Estimation
-Using `dsps_corr_f32`, cross-correlation is averaged across multiple time segments within the active audio window:
+Using `dsps_corr_f32`, cross-correlation is added up across three time segments within the active audio window:
 
 ```c
 #define TDOA_MAX_LAG        32
