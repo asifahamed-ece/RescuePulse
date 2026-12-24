@@ -1,99 +1,25 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 asifahamed-ece -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="800" height="180"
-     role="img" aria-labelledby="bn-title bn-desc">
-  <title id="bn-title">RescuePulse edge-AI emergency siren detection</title>
-  <desc id="bn-desc">Animated RescuePulse banner in which the RESCUEPULSE wordmark wipes open from the left in a cyan-to-blue gradient above a two-tone emergency siren wail trace that draws itself across three rising-and-falling sweep cycles, while a cyan highlight sweeps the top bar, a green status dot pulses once per loop, and the LEFT, CENTER and RIGHT lane markers light in sequence beside the line ESP32-S3, 16 kHz stereo, zero cloud.</desc>
-
-  <defs>
-    <linearGradient id="bn-word" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#39c5cf"/>
-      <stop offset="1" stop-color="#58a6ff"/>
-    </linearGradient>
-
-    <!-- Two-tone wail: one tone per rising flank, the other per falling flank. -->
-    <linearGradient id="bn-wail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#39c5cf"/>
-      <stop offset="0.1334" stop-color="#58a6ff"/>
-      <stop offset="0.3334" stop-color="#39c5cf"/>
-      <stop offset="0.4668" stop-color="#58a6ff"/>
-      <stop offset="0.6666" stop-color="#39c5cf"/>
-      <stop offset="0.8" stop-color="#58a6ff"/>
-      <stop offset="1" stop-color="#39c5cf"/>
-    </linearGradient>
-
-    <!-- Static width is fully open, so a renderer that ignores SMIL shows the
-         complete wordmark. -->
-    <clipPath id="bn-wipe">
-      <rect x="40" y="40" width="610" height="48">
-        <animate attributeName="width" values="610;0;610;610"
-                 keyTimes="0;0.14;0.72;1" dur="6s" repeatCount="indefinite"/>
-      </rect>
-    </clipPath>
-  </defs>
-
-  <rect width="800" height="180" fill="#0d1117"/>
-
-  <!-- Top accent bar with a sweeping highlight -->
-  <rect x="0" y="0" width="800" height="3" fill="#21262d"/>
-  <rect x="0" y="0" width="150" height="3" fill="url(#bn-word)">
-    <animateTransform attributeName="transform" type="translate"
-                      from="0 0" to="650 0" dur="6s" repeatCount="indefinite"/>
-  </rect>
-
-  <g clip-path="url(#bn-wipe)">
-    <text x="40" y="82" font-family="ui-monospace, monospace" font-size="54"
-          font-weight="700" letter-spacing="22" fill="url(#bn-word)">RESCUEPULSE</text>
-  </g>
-
-  <text x="43" y="106" font-family="ui-monospace, monospace" font-size="10.5"
-        letter-spacing="3" fill="#7d8590">REAL-TIME EDGE AI SIREN DETECTION · DIRECTION OF ARRIVAL</text>
-
-  <!-- Siren wail: three cycles, each a fast rise to the peak then a slower
-       fall to the trough. Dash length is an explicit user-unit value larger
-       than the path, because pathLength is ignored by librsvg. Static
-       dashoffset 0 means fully drawn in the fallback. -->
-  <path d="M40 154 C92.7 154 82.8 114 135.5 114 C214.6 114 199.6 154 278.7 154
-           C331.4 154 321.5 114 374.2 114 C453.2 114 438.3 154 517.3 154
-           C570 154 560.1 114 612.8 114 C691.9 114 676.9 154 756 154"
-        fill="none" stroke="url(#bn-wail)" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="0">
-    <animate attributeName="stroke-dashoffset" values="1000;1000;0;0;1000;1000"
-             keyTimes="0;0.06;0.3;0.8;0.96;1" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="stroke-opacity" values="1;1;0.3;1;1"
-             keyTimes="0;0.4;0.5;0.6;1" dur="6s" repeatCount="indefinite"/>
-  </path>
-
-  <!-- Status dot -->
-  <circle cx="44" cy="166.5" r="3.5" fill="#2ea043">
-    <animate attributeName="r" values="3.5;3.5;4.6;3.5" keyTimes="0;0.72;0.83;1"
-             dur="6s" repeatCount="indefinite"/>
-  </circle>
-
-  <text x="58" y="170" font-family="ui-monospace, monospace" font-size="10"
-        letter-spacing="1.6" fill="#7d8590">ESP32-S3 · 16 kHz STEREO · ZERO CLOUD</text>
-
-  <!-- Lane markers. No static opacity attribute, so a renderer without SMIL
-       shows all three present. Each snaps up on a duplicated keyTime and
-       fades back to the idle level, the highlight travelling LEFT to RIGHT. -->
-  <g fill="#21262d" stroke="#39c5cf" stroke-width="1.2">
-    <rect x="592" y="160" width="13" height="13" rx="2">
-      <animate attributeName="opacity" values="0.18;0.18;1;1;0.18;0.18"
-               keyTimes="0;0.06;0.06;0.28;0.32;1" dur="6s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="658.5" cy="166.5" r="6.5">
-      <animate attributeName="opacity" values="0.18;0.18;1;1;0.18;0.18"
-               keyTimes="0;0.28;0.28;0.5;0.54;1" dur="6s" repeatCount="indefinite"/>
-    </circle>
-    <path d="M718.5 160 L725 173 L712 173 Z">
-      <animate attributeName="opacity" values="0.18;0.18;1;1;0.18;0.18"
-               keyTimes="0;0.5;0.5;0.72;0.76;1" dur="6s" repeatCount="indefinite"/>
-    </path>
-  </g>
-
-  <g font-family="ui-monospace, monospace" font-size="7" letter-spacing="0.8" fill="#e6edf3">
-    <text x="610" y="170">LEFT</text>
-    <text x="670" y="170">CENTER</text>
-    <text x="730" y="170">RIGHT</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">RescuePulse: siren detection and direction finding on an ESP32-S3</title>
+<desc id="d">The name RescuePulse beside a drawing of a siren wail on a pitch against time chart, with its harmonics above it.</desc>
+<style>
+.b{font-weight:600}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
+.bg{fill:#ffffff}.ink{fill:#16181d}.mut{fill:#5b6370}.red{fill:#c62828}.box{fill:#ffffff;stroke:#3b414b;stroke-width:1.1}.lane{fill:#f4f5f7}.ln{fill:none;stroke:#16181d;stroke-width:1.2}.dash{fill:none;stroke:#5b6370;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#c9ced6;stroke-width:1}.rl{fill:none;stroke:#c62828;stroke-width:1.6}.rb{fill:#fdeeee;stroke:#c62828;stroke-width:1.1}.G{fill:#2e8b57}.Y{fill:#e3a008}.R{fill:#c62828}.R2{fill:#e9b9b9}.ah{fill:#16181d}.ar{fill:#c62828}.am{fill:#5b6370}.t1{fill:#dfe3e9;stroke:#3b414b;stroke-width:1}.on{fill:#ffffff}.band{fill:#eceef1}.inkY{fill:#16181d}.inkL{fill:#16181d}
+@media (prefers-color-scheme:dark){.bg{fill:#14171c}.ink{fill:#e8eaee}.mut{fill:#a2a9b5}.red{fill:#ff8a80}.box{fill:#1b1f26;stroke:#8b93a1;stroke-width:1.1}.lane{fill:#1f242c}.ln{fill:none;stroke:#e8eaee;stroke-width:1.2}.dash{fill:none;stroke:#a2a9b5;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#3a414d;stroke-width:1}.rl{fill:none;stroke:#ff8a80;stroke-width:1.6}.rb{fill:#3a2022;stroke:#ff8a80;stroke-width:1.1}.G{fill:#3fa66c}.Y{fill:#e3a008}.R{fill:#d64545}.R2{fill:#5a2e31}.ah{fill:#e8eaee}.ar{fill:#ff8a80}.am{fill:#a2a9b5}.t1{fill:#39414e;stroke:#8b93a1;stroke-width:1}.on{fill:#ffffff}.band{fill:#262c35}.inkL{fill:#16181d}}
+</style>
+<defs><marker id="k" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="ah"/></marker><marker id="r" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="ar"/></marker><marker id="g" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="am"/></marker></defs>
+<rect x="0" y="0" width="960" height="200" class="bg"/>
+<rect x="0" y="0" width="8" height="200" class="R"/>
+<text x="40" y="86" font-size="46" class="ink b">RescuePulse</text>
+<text x="42" y="118" font-size="16" class="mut">Hears an emergency siren, finds its side,</text>
+<text x="42" y="140" font-size="16" class="mut">and turns that traffic lane green.</text>
+<text x="42" y="172" font-size="12.5" class="mut">ESP32-S3   /   two INMP441 mics   /   INT8 CNN   /   no cloud</text>
+<path d="M560 26L560 164L930 164" class="ln"/>
+<text x="552" y="34" font-size="11.5" class="mut" text-anchor="end">pitch</text>
+<text x="930" y="182" font-size="11.5" class="mut" text-anchor="end">time</text>
+<path d="M566.0 147.4L569.0 147.4L572.0 147.1L575.0 146.7L577.9 146.1L580.9 145.3L583.9 144.5L586.9 143.5L589.9 142.3L592.9 141.1L595.8 139.8L598.8 138.4L601.8 137.0L604.8 135.5L607.8 134.0L610.8 132.6L613.7 131.2L616.7 129.8L619.7 128.5L622.7 127.3L625.7 126.2L628.6 125.3L631.6 124.4L634.6 123.7L637.6 123.2L640.6 122.8L643.6 122.6L646.5 122.6L649.5 122.8L652.5 123.1L655.5 123.5L658.5 124.2L661.5 125.0L664.5 125.9L667.4 127.0L670.4 128.1L673.4 129.4L676.4 130.7L679.4 132.1L682.4 133.6L685.3 135.0L688.3 136.5L691.3 137.9L694.3 139.3L697.3 140.7L700.2 141.9L703.2 143.1L706.2 144.1L709.2 145.1L712.2 145.9L715.2 146.5L718.1 147.0L721.1 147.3L724.1 147.4L727.1 147.4L730.1 147.2L733.1 146.8L736.0 146.3L739.0 145.6L742.0 144.8L745.0 143.8L748.0 142.7L751.0 141.5L754.0 140.2L756.9 138.9L759.9 137.4L762.9 136.0L765.9 134.5L768.9 133.1L771.9 131.6L774.8 130.3L777.8 129.0L780.8 127.7L783.8 126.6L786.8 125.6L789.8 124.7L792.7 124.0L795.7 123.4L798.7 122.9L801.7 122.7L804.7 122.6L807.6 122.7L810.6 122.9L813.6 123.4L816.6 124.0L819.6 124.7L822.6 125.6L825.5 126.6L828.5 127.7L831.5 129.0L834.5 130.3L837.5 131.6L840.5 133.1L843.5 134.5L846.4 136.0L849.4 137.4L852.4 138.9L855.4 140.2L858.4 141.5L861.3 142.7L864.3 143.8L867.3 144.8L870.3 145.6L873.3 146.3L876.3 146.8L879.2 147.2L882.2 147.4L885.2 147.4L888.2 147.3L891.2 147.0L894.2 146.5L897.2 145.9L900.1 145.1L903.1 144.1L906.1 143.1L909.1 141.9L912.1 140.7L915.0 139.3L918.0 137.9L921.0 136.5L924.0 135.0" class="rl"/>
+<path d="M566.0 130.9L569.0 130.7L572.0 130.2L575.0 129.3L577.9 128.2L580.9 126.7L583.9 124.9L586.9 122.9L589.9 120.6L592.9 118.2L595.8 115.5L598.8 112.8L601.8 109.9L604.8 107.0L607.8 104.1L610.8 101.2L613.7 98.4L616.7 95.6L619.7 93.1L622.7 90.7L625.7 88.5L628.6 86.5L631.6 84.9L634.6 83.5L637.6 82.4L640.6 81.7L643.6 81.3L646.5 81.2L649.5 81.5L652.5 82.1L655.5 83.1L658.5 84.4L661.5 85.9L664.5 87.8L667.4 89.9L670.4 92.2L673.4 94.8L676.4 97.4L679.4 100.2L682.4 103.1L685.3 106.0L688.3 109.0L691.3 111.8L694.3 114.6L697.3 117.3L700.2 119.8L703.2 122.2L706.2 124.3L709.2 126.1L712.2 127.7L715.2 129.0L718.1 129.9L721.1 130.6L724.1 130.9L727.1 130.8L730.1 130.4L733.1 129.7L736.0 128.6L739.0 127.2L742.0 125.5L745.0 123.6L748.0 121.4L751.0 119.0L754.0 116.4L756.9 113.7L759.9 110.9L762.9 108.0L765.9 105.1L768.9 102.2L771.9 99.3L774.8 96.5L777.8 93.9L780.8 91.4L783.8 89.2L786.8 87.2L789.8 85.4L792.7 83.9L795.7 82.7L798.7 81.9L801.7 81.4L804.7 81.2L807.6 81.4L810.6 81.9L813.6 82.7L816.6 83.9L819.6 85.4L822.6 87.2L825.5 89.2L828.5 91.4L831.5 93.9L834.5 96.5L837.5 99.3L840.5 102.2L843.5 105.1L846.4 108.0L849.4 110.9L852.4 113.7L855.4 116.4L858.4 119.0L861.3 121.4L864.3 123.6L867.3 125.5L870.3 127.2L873.3 128.6L876.3 129.7L879.2 130.4L882.2 130.8L885.2 130.9L888.2 130.6L891.2 129.9L894.2 129.0L897.2 127.7L900.1 126.1L903.1 124.3L906.1 122.2L909.1 119.8L912.1 117.3L915.0 114.6L918.0 111.8L921.0 109.0L924.0 106.0" class="dash"/>
+<path d="M566.0 114.3L569.0 114.1L572.0 113.3L575.0 112.0L577.9 110.3L580.9 108.0L583.9 105.4L586.9 102.4L589.9 99.0L592.9 95.3L595.8 91.3L598.8 87.2L601.8 82.9L604.8 78.5L607.8 74.1L610.8 69.8L613.7 65.5L616.7 61.5L619.7 57.6L622.7 54.0L625.7 50.7L628.6 47.8L631.6 45.3L634.6 43.2L637.6 41.6L640.6 40.5L643.6 39.9L646.5 39.8L649.5 40.3L652.5 41.2L655.5 42.6L658.5 44.6L661.5 46.9L664.5 49.7L667.4 52.9L670.4 56.4L673.4 60.1L676.4 64.2L679.4 68.4L682.4 72.7L685.3 77.1L688.3 81.4L691.3 85.8L694.3 90.0L697.3 94.0L700.2 97.8L703.2 101.3L706.2 104.4L709.2 107.2L712.2 109.6L715.2 111.5L718.1 112.9L721.1 113.9L724.1 114.3L727.1 114.2L730.1 113.6L733.1 112.5L736.0 110.9L739.0 108.8L742.0 106.3L745.0 103.4L748.0 100.1L751.0 96.5L754.0 92.7L756.9 88.6L759.9 84.3L762.9 80.0L765.9 75.6L768.9 71.2L771.9 66.9L774.8 62.8L777.8 58.9L780.8 55.2L783.8 51.8L786.8 48.7L789.8 46.1L792.7 43.9L795.7 42.1L798.7 40.8L801.7 40.1L804.7 39.8L807.6 40.1L810.6 40.8L813.6 42.1L816.6 43.9L819.6 46.1L822.6 48.7L825.5 51.8L828.5 55.2L831.5 58.9L834.5 62.8L837.5 66.9L840.5 71.2L843.5 75.6L846.4 80.0L849.4 84.3L852.4 88.6L855.4 92.7L858.4 96.5L861.3 100.1L864.3 103.4L867.3 106.3L870.3 108.8L873.3 110.9L876.3 112.5L879.2 113.6L882.2 114.2L885.2 114.3L888.2 113.9L891.2 112.9L894.2 111.5L897.2 109.6L900.1 107.2L903.1 104.4L906.1 101.3L909.1 97.8L912.1 94.0L915.0 90.0L918.0 85.8L921.0 81.4L924.0 77.1" class="dash"/>
+<text x="570" y="182" font-size="11.5" class="mut">siren wail and its harmonics</text>
 </svg>
