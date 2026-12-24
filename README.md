@@ -121,10 +121,10 @@ magnitude select the lane.*
 ### Traffic Light Response
 
 <div align="center">
-  <img src="assets/gallery/bench-normal.jpg" alt="MODE_NORMAL: the three-lane array cycling on a standard green to yellow to red sequence, and the panel reads TRAFFIC, Conf: 91%, Non-Emergency." width="410"/>
-  <img src="assets/gallery/bench-left.jpg" alt="Siren on the left: the left lane held green and the panel reads SIREN, LEFT, FROM LEFT." width="410"/>
-  <img src="assets/gallery/bench-centre.jpg" alt="Siren in front: the centre lane held green and the panel reads SIREN, CENTER, FRONT/BACK." width="410"/>
-  <img src="assets/gallery/bench-right.jpg" alt="Siren on the right: the right lane held green and the panel reads SIREN, RIGHT, FROM RIGHT." width="410"/>
+  <img src="assets/gallery/bench-normal.jpg" alt="MODE_NORMAL: the three-lane array cycling on a standard green to yellow to red sequence, and the panel reads TRAFFIC, Conf: 91%, Non-Emergency." width="400"/>
+  <img src="assets/gallery/bench-left.jpg" alt="Siren on the left: the left lane held green and the panel reads SIREN, LEFT, FROM LEFT." width="400"/>
+  <img src="assets/gallery/bench-centre.jpg" alt="Siren in front: the centre lane held green and the panel reads SIREN, CENTER, FRONT/BACK." width="400"/>
+  <img src="assets/gallery/bench-right.jpg" alt="Siren on the right: the right lane held green and the panel reads SIREN, RIGHT, FROM RIGHT." width="400"/>
 </div>
 
 *First the controller in `MODE_NORMAL`, then a siren presented on each lane in turn. The four bench
@@ -133,10 +133,10 @@ shots show the whole build — nine-lamp GPIO array, ST7735S panel and multimete
 ### Model Training
 
 <div align="center">
-  <img src="assets/gallery/model-summary.jpg" alt="Keras model summary listing each layer's output shape and parameter count." width="410"/>
-  <img src="assets/gallery/confusion-matrix.jpg" alt="Confusion matrix for the siren versus noise classifier: 1204 noise and 1106 siren clips right, 46 noise and 39 siren clips wrong." width="410"/>
-  <img src="assets/gallery/training-accuracy.jpg" alt="Training and validation accuracy across epochs." width="410"/>
-  <img src="assets/gallery/training-loss.jpg" alt="Training and validation loss across epochs." width="410"/>
+  <img src="assets/gallery/model-summary.jpg" alt="Keras model summary listing each layer's output shape and parameter count." width="400"/>
+  <img src="assets/gallery/confusion-matrix.jpg" alt="Confusion matrix for the siren versus noise classifier: 1204 noise and 1106 siren clips right, 46 noise and 39 siren clips wrong." width="400"/>
+  <img src="assets/gallery/training-accuracy.jpg" alt="Training and validation accuracy across epochs." width="400"/>
+  <img src="assets/gallery/training-loss.jpg" alt="Training and validation loss across epochs." width="400"/>
 </div>
 
 *The confusion matrix and the Keras `model.summary()` capture come from `scripts/train_model.py`; the

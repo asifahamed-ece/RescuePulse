@@ -9,7 +9,7 @@ resizes it to the size it is actually displayed at, and adds a title bar that
 matches the diagrams:
 
     SMALL  260 px wide, square photo    close-ups of the ST7735S panel
-    WIDE   410 px wide, 4:3 photo       bench photos, desktop capture, charts
+    WIDE   400 px wide, 4:3 photo       bench photos, desktop capture, charts
 
 Every card of a kind has identical dimensions, so three SMALL or two WIDE cards
 sit in one row of a GitHub README, and they stack one per row on a phone.
@@ -38,7 +38,7 @@ FONT = "DejaVu-Sans-Bold"
 
 # Card width in README pixels, and photo ratio (w/h).
 SMALL = (260, 1 / 1)
-WIDE = (410, 4 / 3)
+WIDE = (400, 4 / 3)
 
 # Each entry: source, output stem, card size, (x, y) crop bias, title.
 # The bias picks which part survives the crop: 0 = left/top, 0.5 = centre,
