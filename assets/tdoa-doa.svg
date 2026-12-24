@@ -1,25 +1,27 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 asifahamed-ece -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" width="960" height="592" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">Finding the siren direction from two microphones</title>
-<desc id="d">Three windows of 1,088 samples are cut from each 16,640 sample block and the left and right microphones are correlated over lags from minus 32 to plus 32 samples. A peak below minus 2 means left, above plus 2 means right, and anything between is centre. Peaks logged on the board were minus 4 for left, minus 1 to 0 for centre and plus 5 for right.</desc>
+<desc id="d">Three windows of 1,088 samples are cut from each 16,640 sample block. The 1,024 sample right window slides along the left one over lags from minus 32 to plus 32, giving 65 results that are added across the three windows. The highest result decides: below minus 2 means left, above plus 2 means right, and anything between is centre. Peaks logged on the board were minus 4 for left, minus 1 for centre and plus 5 for right. The animation plays the three cases in turn, with all three panels showing the same case.</desc>
 <style>
 .b{font-weight:600}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
-.bg{fill:#ffffff}.ink{fill:#16181d}.mut{fill:#5b6370}.red{fill:#c62828}.box{fill:#ffffff;stroke:#3b414b;stroke-width:1.1}.lane{fill:#f4f5f7}.ln{fill:none;stroke:#16181d;stroke-width:1.2}.dash{fill:none;stroke:#5b6370;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#c9ced6;stroke-width:1}.rl{fill:none;stroke:#c62828;stroke-width:1.6}.rb{fill:#fdeeee;stroke:#c62828;stroke-width:1.1}.G{fill:#2e8b57}.Y{fill:#e3a008}.R{fill:#c62828}.R2{fill:#e9b9b9}.ah{fill:#16181d}.ar{fill:#c62828}.am{fill:#5b6370}.t1{fill:#dfe3e9;stroke:#3b414b;stroke-width:1}.on{fill:#ffffff}.band{fill:#eceef1}.inkY{fill:#16181d}.off{opacity:0}.hit{fill:#c62828;opacity:0}.w{vector-effect:non-scaling-stroke}.dim{fill:none;stroke:#9aa1ad;stroke-width:1}.inkL{fill:#16181d}
-@media (prefers-color-scheme:dark){.bg{fill:#14171c}.ink{fill:#e8eaee}.mut{fill:#a2a9b5}.red{fill:#ff8a80}.box{fill:#1b1f26;stroke:#8b93a1;stroke-width:1.1}.lane{fill:#1f242c}.ln{fill:none;stroke:#e8eaee;stroke-width:1.2}.dash{fill:none;stroke:#a2a9b5;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#3a414d;stroke-width:1}.rl{fill:none;stroke:#ff8a80;stroke-width:1.6}.rb{fill:#3a2022;stroke:#ff8a80;stroke-width:1.1}.G{fill:#3fa66c}.Y{fill:#e3a008}.R{fill:#d64545}.R2{fill:#5a2e31}.ah{fill:#e8eaee}.ar{fill:#ff8a80}.am{fill:#a2a9b5}.t1{fill:#39414e;stroke:#8b93a1;stroke-width:1}.on{fill:#ffffff}.band{fill:#262c35}.dim{fill:none;stroke:#5b6472;stroke-width:1}.hit{fill:#ff8a80;opacity:0}.inkL{fill:#16181d}}
-@keyframes w1{0%,0.0%{transform:scale(0.080);opacity:0}0.6%{opacity:1}11.1%{transform:scale(2.120);opacity:.35}12.0%,to{transform:scale(2.120);opacity:0}}
-@keyframes w2{0%,2.0%{transform:scale(0.114);opacity:0}2.6%{opacity:1}13.1%{transform:scale(3.029);opacity:.35}14.0%,to{transform:scale(3.029);opacity:0}}
-@keyframes w3{0%,4.0%{transform:scale(0.200);opacity:0}4.6%{opacity:1}15.1%{transform:scale(5.300);opacity:.35}16.0%,to{transform:scale(5.300);opacity:0}}
-@keyframes scene{0%{opacity:0}1%,32.3%{opacity:1}33.3%,to{opacity:0}}
-@keyframes near{0%,5.7%{opacity:0}6.3%,to{opacity:1}}
-@keyframes far{0%,10.8%{opacity:0}11.4%,to{opacity:1}}
-@keyframes res{0%,23.4%{opacity:0}24.6%,32.3%{opacity:1}33.3%,to{opacity:0}}
-@keyframes slide{0%,33%{transform:translateX(-12.94px)}70%,97%{transform:translateX(12.94px)}to{transform:translateX(-12.94px)}}
-@keyframes cur{0%,33%{transform:translateX(0);opacity:0}34%{opacity:1}69%{opacity:1}70%{transform:translateX(870.4px);opacity:0}to{transform:translateX(870.4px);opacity:0}}
-@media (prefers-reduced-motion:no-preference){.sc{animation:scene 18s linear infinite}.res{animation:res 18s linear infinite}.w1{animation:w1 18s linear infinite}.w2{animation:w2 18s linear infinite}.w3{animation:w3 18s linear infinite}.near{animation:near 18s linear infinite}.far{animation:far 18s linear infinite}.sC,.sC *{animation-delay:-12s}.sR,.sR *{animation-delay:-6s}.slide{animation:slide 6s linear infinite}.cur{animation:cur 6s linear infinite}}
+.bg{fill:#ffffff}.ink{fill:#16181d}.mut{fill:#5b6370}.red{fill:#c62828}.box{fill:#ffffff;stroke:#3b414b;stroke-width:1.1}.lane{fill:#f4f5f7}.ln{fill:none;stroke:#16181d;stroke-width:1.2}.dash{fill:none;stroke:#5b6370;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#c9ced6;stroke-width:1}.rl{fill:none;stroke:#c62828;stroke-width:1.6}.rb{fill:#fdeeee;stroke:#c62828;stroke-width:1.1}.G{fill:#2e8b57}.Y{fill:#e3a008}.R{fill:#c62828}.R2{fill:#e9b9b9}.ah{fill:#16181d}.ar{fill:#c62828}.am{fill:#5b6370}.t1{fill:#dfe3e9;stroke:#3b414b;stroke-width:1}.on{fill:#ffffff}.band{fill:#eceef1}.inkY{fill:#16181d}.off{opacity:0}.cv{fill:none;stroke:#16181d;stroke-width:1.8}.pk{fill:#c62828}.hit{fill:#c62828;opacity:0}.w{vector-effect:non-scaling-stroke}.dim{fill:none;stroke:#9aa1ad;stroke-width:1}.inkL{fill:#16181d}
+@media (prefers-color-scheme:dark){.bg{fill:#14171c}.ink{fill:#e8eaee}.mut{fill:#a2a9b5}.red{fill:#ff8a80}.box{fill:#1b1f26;stroke:#8b93a1;stroke-width:1.1}.lane{fill:#1f242c}.ln{fill:none;stroke:#e8eaee;stroke-width:1.2}.dash{fill:none;stroke:#a2a9b5;stroke-width:1.1;stroke-dasharray:4 3}.hair{fill:none;stroke:#3a414d;stroke-width:1}.rl{fill:none;stroke:#ff8a80;stroke-width:1.6}.rb{fill:#3a2022;stroke:#ff8a80;stroke-width:1.1}.G{fill:#3fa66c}.Y{fill:#e3a008}.R{fill:#d64545}.R2{fill:#5a2e31}.ah{fill:#e8eaee}.ar{fill:#ff8a80}.am{fill:#a2a9b5}.t1{fill:#39414e;stroke:#8b93a1;stroke-width:1}.on{fill:#ffffff}.band{fill:#262c35}.dim{fill:none;stroke:#5b6472;stroke-width:1}.cv{fill:none;stroke:#e8eaee;stroke-width:1.8}.pk{fill:#ff8a80}.hit{fill:#ff8a80;opacity:0}.inkL{fill:#16181d}}
+@keyframes w1{0.00%,0.00%{transform:scale(0.080);opacity:0}0.48%{opacity:1}9.52%{transform:scale(2.120);opacity:.35}10.48%,100.00%{transform:scale(2.120);opacity:0}}
+@keyframes w2{0.00%,1.90%{transform:scale(0.114);opacity:0}2.38%{opacity:1}11.43%{transform:scale(3.029);opacity:.35}12.38%,100.00%{transform:scale(3.029);opacity:0}}
+@keyframes w3{0.00%,3.81%{transform:scale(0.200);opacity:0}4.29%{opacity:1}13.33%{transform:scale(5.300);opacity:.35}14.29%,100.00%{transform:scale(5.300);opacity:0}}
+@keyframes scene{0.00%{opacity:0}0.95%,32.38%{opacity:1}33.33%,100.00%{opacity:0}}
+@keyframes near{0.00%,4.76%{opacity:0}5.48%,100.00%{opacity:1}}
+@keyframes far{0.00%,9.29%{opacity:0}10.00%,100.00%{opacity:1}}
+@keyframes res{0.00%,23.33%{opacity:0}24.29%,32.38%{opacity:1}33.33%,100.00%{opacity:0}}
+@keyframes slide{0.00%,11.43%{transform:translateX(-96px)}21.43%{transform:translateX(96px)}23.33%,32.38%{transform:translateX(-12px)}33.33%,44.76%{transform:translateX(-96px)}54.76%{transform:translateX(96px)}56.67%,65.71%{transform:translateX(-3px)}66.67%,78.10%{transform:translateX(-96px)}88.10%{transform:translateX(96px)}90.00%,99.05%{transform:translateX(15px)}100.00%{transform:translateX(-96px)}}
+@keyframes cur{0.00%,34.29%{transform:translateX(0);opacity:0}35.00%{opacity:1}64.00%{opacity:1}64.29%,100.00%{transform:translateX(870.4px);opacity:0}}
+@keyframes wipe{0.00%,34.29%{transform:translateX(-870.4px)}64.29%,100.00%{transform:translateX(0)}}
+@keyframes unwipe{0.00%,34.29%{transform:translateX(870.4px)}64.29%,100.00%{transform:translateX(0)}}
+@media (prefers-reduced-motion:no-preference){.sc{animation:scene 21s linear infinite}.res{animation:res 21s linear infinite}.w1{animation:w1 21s linear infinite}.w2{animation:w2 21s linear infinite}.w3{animation:w3 21s linear infinite}.near{animation:near 21s linear infinite}.far{animation:far 21s linear infinite}.slide{animation:slide 21s linear infinite}.cur{animation:cur 7s linear infinite}.wipe{animation:wipe 7s linear infinite}.unwipe{animation:unwipe 7s linear infinite}.sC,.sC *{animation-delay:-14s}.sR,.sR *{animation-delay:-7s}}
 </style>
 <defs><marker id="k" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="ah"/></marker><marker id="r" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="ar"/></marker><marker id="g" viewBox="0 0 8 8" refX="7.4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6L8 4L0 7.4z" class="am"/></marker></defs>
-<rect x="0" y="0" width="960" height="540" class="bg"/>
+<rect x="0" y="0" width="960" height="592" class="bg"/>
 <rect x="24" y="22" width="4" height="34" class="R"/>
 <text x="38" y="37" font-size="17" class="ink b">Direction from two microphones</text>
 <text x="38" y="54" font-size="12" class="mut">The nearer microphone hears the siren first; the delay between them gives the side</text>
@@ -81,138 +83,181 @@
 </g>
 <text x="169" y="284" font-size="11" class="mut" text-anchor="middle">top view, not to scale</text>
 <text x="338" y="92" font-size="13" class="red b">b</text>
-<text x="352" y="92" font-size="13" class="ink b">Three windows from every 1.04 s block</text>
+<text x="352" y="92" font-size="13" class="ink b">The right window slides along the left one</text>
+<text x="936" y="92" font-size="11.5" class="mut" text-anchor="end">three windows from every 1.04 s block</text>
 <rect x="338" y="102" width="598" height="190" class="lane"/>
-<text x="350" y="140" font-size="12" class="ink">Block</text>
-<rect x="402" y="126" width="516" height="20" class="box"/>
-<rect x="514.131" y="126" width="33.7385" height="20" class="R"/>
-<text x="531" y="120" font-size="11.5" class="mut" text-anchor="middle">25%</text>
-<rect x="643.131" y="126" width="33.7385" height="20" class="R"/>
-<text x="660" y="120" font-size="11.5" class="mut" text-anchor="middle">50%</text>
-<rect x="772.131" y="126" width="33.7385" height="20" class="R"/>
-<text x="789" y="120" font-size="11.5" class="mut" text-anchor="middle">75%</text>
-<text x="918" y="162" font-size="11.5" class="mut" text-anchor="end">16,640 samples</text>
-<path d="M643.131 146L440 178" class="dim"/>
-<path d="M676.869 146L880 178" class="dim"/>
-<text x="350" y="193" font-size="12" class="ink">Left mic</text>
-<rect x="440" y="178" width="440" height="22" class="box"/>
-<text x="660" y="193" font-size="11.5" class="mut" text-anchor="middle">1,088 samples, stays put</text>
-<text x="350" y="223" font-size="12" class="ink">Right mic</text>
-<g class="slide">
-<rect x="452.941" y="208" width="414.118" height="22" class="rb"/>
-<text x="660" y="223" font-size="11.5" class="mut" text-anchor="middle">1,024 samples, slides along it</text>
+<text x="350" y="132" font-size="12" class="ink">Block</text>
+<text x="918" y="115" font-size="11.5" class="mut" text-anchor="end">16,640 samples</text>
+<rect x="440" y="120" width="478" height="16" class="box"/>
+<rect x="543.873" y="120" width="31.2538" height="16" class="R"/>
+<rect x="663.373" y="120" width="31.2538" height="16" class="R"/>
+<rect x="782.873" y="120" width="31.2538" height="16" class="R"/>
+<path d="M663.373 136L440 170" class="dim"/>
+<path d="M694.627 136L918 170" class="dim"/>
+<text x="350" y="182" font-size="12" class="ink b">Left mic</text>
+<text x="350" y="197" font-size="11.5" class="mut">1,088 samples</text>
+<rect x="440" y="170" width="478" height="28" class="box"/>
+<rect x="440.6" y="170.6" width="96" height="26.8" class="band"/>
+<rect x="821.4" y="170.6" width="96" height="26.8" class="band"/>
+<text x="488" y="188" font-size="11.5" class="mut" text-anchor="middle">32 spare</text>
+<text x="870" y="188" font-size="11.5" class="mut" text-anchor="middle">32 spare</text>
+<text x="350" y="218" font-size="12" class="ink b">Right mic</text>
+<text x="350" y="233" font-size="11.5" class="mut">1,024 samples</text>
+<g class="slide" transform="translate(-12 0)">
+<rect x="536" y="206" width="286" height="28" class="rb"/>
+<g class="sc sL"><g class="far">
+<path d="M589.0 220.0L591.0 220.0L593.0 220.0L595.0 220.0L597.0 220.0L599.0 220.0L601.0 220.0L603.0 220.0L605.0 220.0L607.0 220.0L609.0 220.0L611.0 220.0L613.0 220.1L615.0 220.1L617.0 220.2L619.0 220.3L621.0 220.3L623.0 220.3L625.0 220.2L627.0 220.1L629.0 219.9L631.0 219.5L633.0 219.1L635.0 218.7L637.0 218.2L639.0 217.9L641.0 217.7L643.0 217.9L645.0 218.3L647.0 219.2L649.0 220.4L651.0 221.9L653.0 223.6L655.0 225.2L657.0 226.5L659.0 227.3L661.0 227.4L663.0 226.6L665.0 225.0L667.0 222.6L669.0 219.7L671.0 216.6L673.0 213.6L675.0 211.2L677.0 209.6L679.0 209.0L681.0 209.6L683.0 211.2L685.0 213.6L687.0 216.6L689.0 219.7L691.0 222.6L693.0 225.0L695.0 226.6L697.0 227.4L699.0 227.3L701.0 226.5L703.0 225.2L705.0 223.6L707.0 221.9L709.0 220.4L711.0 219.2L713.0 218.3L715.0 217.9L717.0 217.7L719.0 217.9L721.0 218.2L723.0 218.7L725.0 219.1L727.0 219.5L729.0 219.9L731.0 220.1L733.0 220.2L735.0 220.3L737.0 220.3L739.0 220.3L741.0 220.2L743.0 220.1L745.0 220.1L747.0 220.0L749.0 220.0L751.0 220.0L753.0 220.0L755.0 220.0L757.0 220.0L759.0 220.0L761.0 220.0L763.0 220.0L765.0 220.0L767.0 220.0L769.0 220.0" class="ln"/>
+</g></g>
+<g class="sc sC off"><g class="near">
+<path d="M589.0 220.0L591.0 220.0L593.0 220.0L595.0 220.0L597.0 220.0L599.0 220.0L601.0 220.0L603.0 220.0L605.0 220.0L607.0 220.0L609.0 220.0L611.0 220.0L613.0 220.1L615.0 220.1L617.0 220.2L619.0 220.3L621.0 220.3L623.0 220.3L625.0 220.2L627.0 220.1L629.0 219.9L631.0 219.5L633.0 219.1L635.0 218.7L637.0 218.2L639.0 217.9L641.0 217.7L643.0 217.9L645.0 218.3L647.0 219.2L649.0 220.4L651.0 221.9L653.0 223.6L655.0 225.2L657.0 226.5L659.0 227.3L661.0 227.4L663.0 226.6L665.0 225.0L667.0 222.6L669.0 219.7L671.0 216.6L673.0 213.6L675.0 211.2L677.0 209.6L679.0 209.0L681.0 209.6L683.0 211.2L685.0 213.6L687.0 216.6L689.0 219.7L691.0 222.6L693.0 225.0L695.0 226.6L697.0 227.4L699.0 227.3L701.0 226.5L703.0 225.2L705.0 223.6L707.0 221.9L709.0 220.4L711.0 219.2L713.0 218.3L715.0 217.9L717.0 217.7L719.0 217.9L721.0 218.2L723.0 218.7L725.0 219.1L727.0 219.5L729.0 219.9L731.0 220.1L733.0 220.2L735.0 220.3L737.0 220.3L739.0 220.3L741.0 220.2L743.0 220.1L745.0 220.1L747.0 220.0L749.0 220.0L751.0 220.0L753.0 220.0L755.0 220.0L757.0 220.0L759.0 220.0L761.0 220.0L763.0 220.0L765.0 220.0L767.0 220.0L769.0 220.0" class="ln"/>
+</g></g>
+<g class="sc sR off"><g class="near">
+<path d="M589.0 220.0L591.0 220.0L593.0 220.0L595.0 220.0L597.0 220.0L599.0 220.0L601.0 220.0L603.0 220.0L605.0 220.0L607.0 220.0L609.0 220.0L611.0 220.0L613.0 220.1L615.0 220.1L617.0 220.2L619.0 220.3L621.0 220.3L623.0 220.3L625.0 220.2L627.0 220.1L629.0 219.9L631.0 219.5L633.0 219.1L635.0 218.7L637.0 218.2L639.0 217.9L641.0 217.7L643.0 217.9L645.0 218.3L647.0 219.2L649.0 220.4L651.0 221.9L653.0 223.6L655.0 225.2L657.0 226.5L659.0 227.3L661.0 227.4L663.0 226.6L665.0 225.0L667.0 222.6L669.0 219.7L671.0 216.6L673.0 213.6L675.0 211.2L677.0 209.6L679.0 209.0L681.0 209.6L683.0 211.2L685.0 213.6L687.0 216.6L689.0 219.7L691.0 222.6L693.0 225.0L695.0 226.6L697.0 227.4L699.0 227.3L701.0 226.5L703.0 225.2L705.0 223.6L707.0 221.9L709.0 220.4L711.0 219.2L713.0 218.3L715.0 217.9L717.0 217.7L719.0 217.9L721.0 218.2L723.0 218.7L725.0 219.1L727.0 219.5L729.0 219.9L731.0 220.1L733.0 220.2L735.0 220.3L737.0 220.3L739.0 220.3L741.0 220.2L743.0 220.1L745.0 220.1L747.0 220.0L749.0 220.0L751.0 220.0L753.0 220.0L755.0 220.0L757.0 220.0L759.0 220.0L761.0 220.0L763.0 220.0L765.0 220.0L767.0 220.0L769.0 220.0" class="ln"/>
+</g></g>
 </g>
-<text x="350" y="256" font-size="12" class="mut">One sample at a time from lag −32 to +32: 65 comparisons per window.</text>
-<text x="350" y="275" font-size="12" class="mut">DC offset removed, correlated with dsps_corr_f32, then the three results are added.</text>
+<g class="sc sL"><g class="near">
+<path d="M577.0 184.0L579.0 184.0L581.0 184.0L583.0 184.0L585.0 184.0L587.0 184.0L589.0 184.0L591.0 184.0L593.0 184.0L595.0 184.0L597.0 184.0L599.0 184.0L601.0 184.1L603.0 184.1L605.0 184.2L607.0 184.3L609.0 184.3L611.0 184.3L613.0 184.2L615.0 184.1L617.0 183.9L619.0 183.5L621.0 183.1L623.0 182.7L625.0 182.2L627.0 181.9L629.0 181.7L631.0 181.9L633.0 182.3L635.0 183.2L637.0 184.4L639.0 185.9L641.0 187.6L643.0 189.2L645.0 190.5L647.0 191.3L649.0 191.4L651.0 190.6L653.0 189.0L655.0 186.6L657.0 183.7L659.0 180.6L661.0 177.6L663.0 175.2L665.0 173.6L667.0 173.0L669.0 173.6L671.0 175.2L673.0 177.6L675.0 180.6L677.0 183.7L679.0 186.6L681.0 189.0L683.0 190.6L685.0 191.4L687.0 191.3L689.0 190.5L691.0 189.2L693.0 187.6L695.0 185.9L697.0 184.4L699.0 183.2L701.0 182.3L703.0 181.9L705.0 181.7L707.0 181.9L709.0 182.2L711.0 182.7L713.0 183.1L715.0 183.5L717.0 183.9L719.0 184.1L721.0 184.2L723.0 184.3L725.0 184.3L727.0 184.3L729.0 184.2L731.0 184.1L733.0 184.1L735.0 184.0L737.0 184.0L739.0 184.0L741.0 184.0L743.0 184.0L745.0 184.0L747.0 184.0L749.0 184.0L751.0 184.0L753.0 184.0L755.0 184.0L757.0 184.0" class="ln"/>
+</g></g>
+<g class="sc sC off"><g class="near">
+<path d="M586.0 184.0L588.0 184.0L590.0 184.0L592.0 184.0L594.0 184.0L596.0 184.0L598.0 184.0L600.0 184.0L602.0 184.0L604.0 184.0L606.0 184.0L608.0 184.0L610.0 184.1L612.0 184.1L614.0 184.2L616.0 184.3L618.0 184.3L620.0 184.3L622.0 184.2L624.0 184.1L626.0 183.9L628.0 183.5L630.0 183.1L632.0 182.7L634.0 182.2L636.0 181.9L638.0 181.7L640.0 181.9L642.0 182.3L644.0 183.2L646.0 184.4L648.0 185.9L650.0 187.6L652.0 189.2L654.0 190.5L656.0 191.3L658.0 191.4L660.0 190.6L662.0 189.0L664.0 186.6L666.0 183.7L668.0 180.6L670.0 177.6L672.0 175.2L674.0 173.6L676.0 173.0L678.0 173.6L680.0 175.2L682.0 177.6L684.0 180.6L686.0 183.7L688.0 186.6L690.0 189.0L692.0 190.6L694.0 191.4L696.0 191.3L698.0 190.5L700.0 189.2L702.0 187.6L704.0 185.9L706.0 184.4L708.0 183.2L710.0 182.3L712.0 181.9L714.0 181.7L716.0 181.9L718.0 182.2L720.0 182.7L722.0 183.1L724.0 183.5L726.0 183.9L728.0 184.1L730.0 184.2L732.0 184.3L734.0 184.3L736.0 184.3L738.0 184.2L740.0 184.1L742.0 184.1L744.0 184.0L746.0 184.0L748.0 184.0L750.0 184.0L752.0 184.0L754.0 184.0L756.0 184.0L758.0 184.0L760.0 184.0L762.0 184.0L764.0 184.0L766.0 184.0" class="ln"/>
+</g></g>
+<g class="sc sR off"><g class="far">
+<path d="M604.0 184.0L606.0 184.0L608.0 184.0L610.0 184.0L612.0 184.0L614.0 184.0L616.0 184.0L618.0 184.0L620.0 184.0L622.0 184.0L624.0 184.0L626.0 184.0L628.0 184.1L630.0 184.1L632.0 184.2L634.0 184.3L636.0 184.3L638.0 184.3L640.0 184.2L642.0 184.1L644.0 183.9L646.0 183.5L648.0 183.1L650.0 182.7L652.0 182.2L654.0 181.9L656.0 181.7L658.0 181.9L660.0 182.3L662.0 183.2L664.0 184.4L666.0 185.9L668.0 187.6L670.0 189.2L672.0 190.5L674.0 191.3L676.0 191.4L678.0 190.6L680.0 189.0L682.0 186.6L684.0 183.7L686.0 180.6L688.0 177.6L690.0 175.2L692.0 173.6L694.0 173.0L696.0 173.6L698.0 175.2L700.0 177.6L702.0 180.6L704.0 183.7L706.0 186.6L708.0 189.0L710.0 190.6L712.0 191.4L714.0 191.3L716.0 190.5L718.0 189.2L720.0 187.6L722.0 185.9L724.0 184.4L726.0 183.2L728.0 182.3L730.0 181.9L732.0 181.7L734.0 181.9L736.0 182.2L738.0 182.7L740.0 183.1L742.0 183.5L744.0 183.9L746.0 184.1L748.0 184.2L750.0 184.3L752.0 184.3L754.0 184.3L756.0 184.2L758.0 184.1L760.0 184.1L762.0 184.0L764.0 184.0L766.0 184.0L768.0 184.0L770.0 184.0L772.0 184.0L774.0 184.0L776.0 184.0L778.0 184.0L780.0 184.0L782.0 184.0L784.0 184.0" class="ln"/>
+</g></g>
+<g class="res sL">
+<path d="M667 165L667 239" class="rl"/>
+<text x="350" y="284" font-size="12.5" class="red b">They line up at lag −4: the left mic heard it first</text>
+</g>
+<g class="res sC off">
+<path d="M676 165L676 239" class="rl"/>
+<text x="350" y="284" font-size="12.5" class="red b">They line up at lag −1: both heard it at almost the same moment</text>
+</g>
+<g class="res sR off">
+<path d="M694 165L694 239" class="rl"/>
+<text x="350" y="284" font-size="12.5" class="red b">They line up at lag +5: the right mic heard it first</text>
+</g>
+<text x="350" y="264" font-size="12" class="mut">One sample at a time, lag −32 to +32: 65 results per window. Ends drawn larger than scale.</text>
 <text x="24" y="322" font-size="13" class="red b">c</text>
 <text x="38" y="322" font-size="13" class="ink b">The lag with the strongest match decides the side</text>
-<rect x="44.8" y="346" width="401.2" height="100" class="band"/>
-<rect x="446" y="346" width="68" height="100" class="box"/>
-<rect x="514" y="346" width="401.2" height="100" class="band"/>
-<rect x="44.8" y="346" width="401.2" height="100" class="rb res off sL"/>
-<rect x="446" y="346" width="68" height="100" class="rb res off sC"/>
-<rect x="514" y="346" width="401.2" height="100" class="rb res off sR"/>
-<text x="208" y="372" font-size="14" class="ink b" text-anchor="middle">LEFT</text>
-<text x="208" y="390" font-size="12" class="mut" text-anchor="middle">lag below −2</text>
-<text x="752" y="372" font-size="14" class="ink b" text-anchor="middle">RIGHT</text>
-<text x="752" y="390" font-size="12" class="mut" text-anchor="middle">lag above +2</text>
-<text x="480" y="364" font-size="13" class="ink b" text-anchor="middle">CENTRE</text>
-<text x="480" y="380" font-size="11.5" class="mut" text-anchor="middle">−2 to +2</text>
-<g class="res off sL">
-<text x="208" y="412" font-size="12" class="red b" text-anchor="middle">peak at −4</text>
+<text x="936" y="322" font-size="11.5" class="mut" text-anchor="end">the three windows added, lag by lag</text>
+<rect x="44.8" y="334" width="401.2" height="170" class="band"/>
+<rect x="446" y="334" width="68" height="170" class="box"/>
+<rect x="514" y="334" width="401.2" height="170" class="band"/>
+<rect x="44.8" y="334" width="401.2" height="170" class="rb res sL"/>
+<rect x="446" y="334" width="68" height="170" class="rb res sC off"/>
+<rect x="514" y="334" width="401.2" height="170" class="rb res sR off"/>
+<text x="245.4" y="353" font-size="14" class="ink b" text-anchor="middle">LEFT</text>
+<text x="245.4" y="370" font-size="12" class="mut" text-anchor="middle">lag below −2</text>
+<text x="714.6" y="353" font-size="14" class="ink b" text-anchor="middle">RIGHT</text>
+<text x="714.6" y="370" font-size="12" class="mut" text-anchor="middle">lag above +2</text>
+<text x="480" y="353" font-size="13" class="ink b" text-anchor="middle">CENTRE</text>
+<text x="480" y="370" font-size="11.5" class="mut" text-anchor="middle">−2 to +2</text>
+<path d="M44.8 454H915.2" class="hair"/>
+<clipPath id="pc"><rect x="44.8" y="334" width="870.4" height="170"/></clipPath>
+<g class="wipe" clip-path="url(#pc)"><g class="unwipe">
+<g class="sc sL">
+<path d="M44.8 452.7L51.6 452.4L58.4 452.2L65.2 452.1L72.0 452.1L78.8 452.2L85.6 452.5L92.4 453.0L99.2 453.7L106.0 454.6L112.8 455.6L119.6 456.8L126.4 458.1L133.2 459.4L140.0 460.5L146.8 461.4L153.6 462.0L160.4 462.2L167.2 461.8L174.0 460.8L180.8 459.2L187.6 456.9L194.4 454.0L201.2 450.6L208.0 446.9L214.8 443.1L221.6 439.3L228.4 436.0L235.2 433.3L242.0 431.6L248.8 431.1L255.6 431.9L262.4 434.3L269.2 438.1L276.0 443.3L282.8 449.7L289.6 457.0L296.4 464.9L303.2 472.8L310.0 480.3L316.8 486.9L323.6 492.0L330.4 495.3L337.2 496.4L344.0 495.1L350.8 491.3L357.6 485.2L364.4 477.0L371.2 467.2L378.0 456.3L384.8 444.8L391.6 433.6L398.4 423.2L405.2 414.4L412.0 407.7L418.8 403.4L425.6 402.0L432.4 403.4L439.2 407.7L446.0 414.4L452.8 423.2L459.6 433.6L466.4 444.8L473.2 456.3L480.0 467.2L486.8 477.0L493.6 485.2L500.4 491.3L507.2 495.1L514.0 496.4L520.8 495.3L527.6 492.0L534.4 486.9L541.2 480.3L548.0 472.8L554.8 464.9L561.6 457.0L568.4 449.7L575.2 443.3L582.0 438.1L588.8 434.3L595.6 431.9L602.4 431.1L609.2 431.6L616.0 433.3L622.8 436.0L629.6 439.3L636.4 443.1L643.2 446.9L650.0 450.6L656.8 454.0L663.6 456.9L670.4 459.2L677.2 460.8L684.0 461.8L690.8 462.2L697.6 462.0L704.4 461.4L711.2 460.5L718.0 459.4L724.8 458.1L731.6 456.8L738.4 455.6L745.2 454.6L752.0 453.7L758.8 453.0L765.6 452.5L772.4 452.2L779.2 452.1L786.0 452.1L792.8 452.2L799.6 452.4L806.4 452.7L813.2 453.0L820.0 453.3L826.8 453.5L833.6 453.8L840.4 454.0L847.2 454.1L854.0 454.2L860.8 454.3L867.6 454.3L874.4 454.3L881.2 454.3L888.0 454.2L894.8 454.2L901.6 454.2L908.4 454.1L915.2 454.1" class="cv"/>
 </g>
-<g class="res off sC">
-<text x="480" y="398" font-size="11.5" class="red b" text-anchor="middle">peak at −1</text>
+<g class="sc sC off">
+<path d="M44.8 454.1L51.6 454.0L58.4 453.8L65.2 453.5L72.0 453.3L78.8 453.0L85.6 452.7L92.4 452.4L99.2 452.2L106.0 452.1L112.8 452.1L119.6 452.2L126.4 452.5L133.2 453.0L140.0 453.7L146.8 454.6L153.6 455.6L160.4 456.8L167.2 458.1L174.0 459.4L180.8 460.5L187.6 461.4L194.4 462.0L201.2 462.2L208.0 461.8L214.8 460.8L221.6 459.2L228.4 456.9L235.2 454.0L242.0 450.6L248.8 446.9L255.6 443.1L262.4 439.3L269.2 436.0L276.0 433.3L282.8 431.6L289.6 431.1L296.4 431.9L303.2 434.3L310.0 438.1L316.8 443.3L323.6 449.7L330.4 457.0L337.2 464.9L344.0 472.8L350.8 480.3L357.6 486.9L364.4 492.0L371.2 495.3L378.0 496.4L384.8 495.1L391.6 491.3L398.4 485.2L405.2 477.0L412.0 467.2L418.8 456.3L425.6 444.8L432.4 433.6L439.2 423.2L446.0 414.4L452.8 407.7L459.6 403.4L466.4 402.0L473.2 403.4L480.0 407.7L486.8 414.4L493.6 423.2L500.4 433.6L507.2 444.8L514.0 456.3L520.8 467.2L527.6 477.0L534.4 485.2L541.2 491.3L548.0 495.1L554.8 496.4L561.6 495.3L568.4 492.0L575.2 486.9L582.0 480.3L588.8 472.8L595.6 464.9L602.4 457.0L609.2 449.7L616.0 443.3L622.8 438.1L629.6 434.3L636.4 431.9L643.2 431.1L650.0 431.6L656.8 433.3L663.6 436.0L670.4 439.3L677.2 443.1L684.0 446.9L690.8 450.6L697.6 454.0L704.4 456.9L711.2 459.2L718.0 460.8L724.8 461.8L731.6 462.2L738.4 462.0L745.2 461.4L752.0 460.5L758.8 459.4L765.6 458.1L772.4 456.8L779.2 455.6L786.0 454.6L792.8 453.7L799.6 453.0L806.4 452.5L813.2 452.2L820.0 452.1L826.8 452.1L833.6 452.2L840.4 452.4L847.2 452.7L854.0 453.0L860.8 453.3L867.6 453.5L874.4 453.8L881.2 454.0L888.0 454.1L894.8 454.2L901.6 454.3L908.4 454.3L915.2 454.3" class="cv"/>
 </g>
-<g class="res off sR">
-<text x="752" y="412" font-size="12" class="red b" text-anchor="middle">peak at +5</text>
+<g class="sc sR off">
+<path d="M44.8 454.0L51.6 454.0L58.4 454.1L65.2 454.1L72.0 454.2L78.8 454.2L85.6 454.2L92.4 454.3L99.2 454.3L106.0 454.3L112.8 454.3L119.6 454.2L126.4 454.1L133.2 454.0L140.0 453.8L146.8 453.5L153.6 453.3L160.4 453.0L167.2 452.7L174.0 452.4L180.8 452.2L187.6 452.1L194.4 452.1L201.2 452.2L208.0 452.5L214.8 453.0L221.6 453.7L228.4 454.6L235.2 455.6L242.0 456.8L248.8 458.1L255.6 459.4L262.4 460.5L269.2 461.4L276.0 462.0L282.8 462.2L289.6 461.8L296.4 460.8L303.2 459.2L310.0 456.9L316.8 454.0L323.6 450.6L330.4 446.9L337.2 443.1L344.0 439.3L350.8 436.0L357.6 433.3L364.4 431.6L371.2 431.1L378.0 431.9L384.8 434.3L391.6 438.1L398.4 443.3L405.2 449.7L412.0 457.0L418.8 464.9L425.6 472.8L432.4 480.3L439.2 486.9L446.0 492.0L452.8 495.3L459.6 496.4L466.4 495.1L473.2 491.3L480.0 485.2L486.8 477.0L493.6 467.2L500.4 456.3L507.2 444.8L514.0 433.6L520.8 423.2L527.6 414.4L534.4 407.7L541.2 403.4L548.0 402.0L554.8 403.4L561.6 407.7L568.4 414.4L575.2 423.2L582.0 433.6L588.8 444.8L595.6 456.3L602.4 467.2L609.2 477.0L616.0 485.2L622.8 491.3L629.6 495.1L636.4 496.4L643.2 495.3L650.0 492.0L656.8 486.9L663.6 480.3L670.4 472.8L677.2 464.9L684.0 457.0L690.8 449.7L697.6 443.3L704.4 438.1L711.2 434.3L718.0 431.9L724.8 431.1L731.6 431.6L738.4 433.3L745.2 436.0L752.0 439.3L758.8 443.1L765.6 446.9L772.4 450.6L779.2 454.0L786.0 456.9L792.8 459.2L799.6 460.8L806.4 461.8L813.2 462.2L820.0 462.0L826.8 461.4L833.6 460.5L840.4 459.4L847.2 458.1L854.0 456.8L860.8 455.6L867.6 454.6L874.4 453.7L881.2 453.0L888.0 452.5L894.8 452.2L901.6 452.1L908.4 452.1L915.2 452.2" class="cv"/>
+</g>
+</g></g>
+<g class="res sL">
+<path d="M425.6 402L425.6 504" class="rl"/>
+<circle cx="425.6" cy="402" r="4.5" class="pk"/>
+<text x="440" y="390" font-size="12" class="red b" text-anchor="end">peak at −4</text>
+</g>
+<g class="res sC off">
+<path d="M466.4 402L466.4 504" class="rl"/>
+<circle cx="466.4" cy="402" r="4.5" class="pk"/>
+<text x="480" y="390" font-size="11.5" class="red b" text-anchor="middle">peak at −1</text>
+</g>
+<g class="res sR off">
+<path d="M548 402L548 504" class="rl"/>
+<circle cx="548" cy="402" r="4.5" class="pk"/>
+<text x="520" y="390" font-size="12" class="red b">peak at +5</text>
 </g>
 <g class="cur off">
-<path d="M44.8 346L44.8 446" class="rl"/>
+<path d="M44.8 334L44.8 504" class="rl"/>
 </g>
-<path d="M44.8 446L915.2 446" class="ln"/>
-<path d="M44.8 446L44.8 454" class="ln"/>
-<path d="M58.4 446L58.4 450" class="ln"/>
-<path d="M72 446L72 450" class="ln"/>
-<path d="M85.6 446L85.6 450" class="ln"/>
-<path d="M99.2 446L99.2 450" class="ln"/>
-<path d="M112.8 446L112.8 450" class="ln"/>
-<path d="M126.4 446L126.4 450" class="ln"/>
-<path d="M140 446L140 450" class="ln"/>
-<path d="M153.6 446L153.6 454" class="ln"/>
-<path d="M167.2 446L167.2 450" class="ln"/>
-<path d="M180.8 446L180.8 450" class="ln"/>
-<path d="M194.4 446L194.4 450" class="ln"/>
-<path d="M208 446L208 450" class="ln"/>
-<path d="M221.6 446L221.6 450" class="ln"/>
-<path d="M235.2 446L235.2 450" class="ln"/>
-<path d="M248.8 446L248.8 450" class="ln"/>
-<path d="M262.4 446L262.4 454" class="ln"/>
-<path d="M276 446L276 450" class="ln"/>
-<path d="M289.6 446L289.6 450" class="ln"/>
-<path d="M303.2 446L303.2 450" class="ln"/>
-<path d="M316.8 446L316.8 450" class="ln"/>
-<path d="M330.4 446L330.4 450" class="ln"/>
-<path d="M344 446L344 450" class="ln"/>
-<path d="M357.6 446L357.6 450" class="ln"/>
-<path d="M371.2 446L371.2 454" class="ln"/>
-<path d="M384.8 446L384.8 450" class="ln"/>
-<path d="M398.4 446L398.4 450" class="ln"/>
-<path d="M412 446L412 450" class="ln"/>
-<path d="M425.6 446L425.6 450" class="ln"/>
-<path d="M439.2 446L439.2 450" class="ln"/>
-<path d="M452.8 446L452.8 450" class="ln"/>
-<path d="M466.4 446L466.4 450" class="ln"/>
-<path d="M480 446L480 454" class="ln"/>
-<path d="M493.6 446L493.6 450" class="ln"/>
-<path d="M507.2 446L507.2 450" class="ln"/>
-<path d="M520.8 446L520.8 450" class="ln"/>
-<path d="M534.4 446L534.4 450" class="ln"/>
-<path d="M548 446L548 450" class="ln"/>
-<path d="M561.6 446L561.6 450" class="ln"/>
-<path d="M575.2 446L575.2 450" class="ln"/>
-<path d="M588.8 446L588.8 454" class="ln"/>
-<path d="M602.4 446L602.4 450" class="ln"/>
-<path d="M616 446L616 450" class="ln"/>
-<path d="M629.6 446L629.6 450" class="ln"/>
-<path d="M643.2 446L643.2 450" class="ln"/>
-<path d="M656.8 446L656.8 450" class="ln"/>
-<path d="M670.4 446L670.4 450" class="ln"/>
-<path d="M684 446L684 450" class="ln"/>
-<path d="M697.6 446L697.6 454" class="ln"/>
-<path d="M711.2 446L711.2 450" class="ln"/>
-<path d="M724.8 446L724.8 450" class="ln"/>
-<path d="M738.4 446L738.4 450" class="ln"/>
-<path d="M752 446L752 450" class="ln"/>
-<path d="M765.6 446L765.6 450" class="ln"/>
-<path d="M779.2 446L779.2 450" class="ln"/>
-<path d="M792.8 446L792.8 450" class="ln"/>
-<path d="M806.4 446L806.4 454" class="ln"/>
-<path d="M820 446L820 450" class="ln"/>
-<path d="M833.6 446L833.6 450" class="ln"/>
-<path d="M847.2 446L847.2 450" class="ln"/>
-<path d="M860.8 446L860.8 450" class="ln"/>
-<path d="M874.4 446L874.4 450" class="ln"/>
-<path d="M888 446L888 450" class="ln"/>
-<path d="M901.6 446L901.6 450" class="ln"/>
-<path d="M915.2 446L915.2 454" class="ln"/>
-<text x="44.8" y="468" font-size="11.5" class="ink" text-anchor="middle">−32</text>
-<text x="153.6" y="468" font-size="11.5" class="ink" text-anchor="middle">−24</text>
-<text x="262.4" y="468" font-size="11.5" class="ink" text-anchor="middle">−16</text>
-<text x="371.2" y="468" font-size="11.5" class="ink" text-anchor="middle">−8</text>
-<text x="480" y="468" font-size="11.5" class="ink" text-anchor="middle">0</text>
-<text x="588.8" y="468" font-size="11.5" class="ink" text-anchor="middle">+8</text>
-<text x="697.6" y="468" font-size="11.5" class="ink" text-anchor="middle">+16</text>
-<text x="806.4" y="468" font-size="11.5" class="ink" text-anchor="middle">+24</text>
-<text x="915.2" y="468" font-size="11.5" class="ink" text-anchor="middle">+32</text>
-<text x="24" y="488" font-size="11.5" class="mut">Lag in samples at 16 kHz (one sample = 62.5 µs)</text>
-<circle cx="425.6" cy="436" r="5" class="R"/>
-<circle cx="425.6" cy="423" r="5" class="R"/>
-<circle cx="466.4" cy="436" r="5" class="R"/>
-<circle cx="466.4" cy="423" r="5" class="R"/>
-<circle cx="480" cy="436" r="5" class="R"/>
-<circle cx="548" cy="436" r="5" class="R"/>
-<circle cx="548" cy="423" r="5" class="R"/>
-<circle cx="30" cy="514" r="5" class="R"/>
-<text x="42" y="518" font-size="12" class="mut">Peaks from the serial log in the README: −4 twice (left), −1 twice and 0 once (centre), +5 twice (right)</text>
+<path d="M44.8 504L915.2 504" class="ln"/>
+<path d="M44.8 504L44.8 512" class="ln"/>
+<path d="M58.4 504L58.4 508" class="ln"/>
+<path d="M72 504L72 508" class="ln"/>
+<path d="M85.6 504L85.6 508" class="ln"/>
+<path d="M99.2 504L99.2 508" class="ln"/>
+<path d="M112.8 504L112.8 508" class="ln"/>
+<path d="M126.4 504L126.4 508" class="ln"/>
+<path d="M140 504L140 508" class="ln"/>
+<path d="M153.6 504L153.6 512" class="ln"/>
+<path d="M167.2 504L167.2 508" class="ln"/>
+<path d="M180.8 504L180.8 508" class="ln"/>
+<path d="M194.4 504L194.4 508" class="ln"/>
+<path d="M208 504L208 508" class="ln"/>
+<path d="M221.6 504L221.6 508" class="ln"/>
+<path d="M235.2 504L235.2 508" class="ln"/>
+<path d="M248.8 504L248.8 508" class="ln"/>
+<path d="M262.4 504L262.4 512" class="ln"/>
+<path d="M276 504L276 508" class="ln"/>
+<path d="M289.6 504L289.6 508" class="ln"/>
+<path d="M303.2 504L303.2 508" class="ln"/>
+<path d="M316.8 504L316.8 508" class="ln"/>
+<path d="M330.4 504L330.4 508" class="ln"/>
+<path d="M344 504L344 508" class="ln"/>
+<path d="M357.6 504L357.6 508" class="ln"/>
+<path d="M371.2 504L371.2 512" class="ln"/>
+<path d="M384.8 504L384.8 508" class="ln"/>
+<path d="M398.4 504L398.4 508" class="ln"/>
+<path d="M412 504L412 508" class="ln"/>
+<path d="M425.6 504L425.6 508" class="ln"/>
+<path d="M439.2 504L439.2 508" class="ln"/>
+<path d="M452.8 504L452.8 508" class="ln"/>
+<path d="M466.4 504L466.4 508" class="ln"/>
+<path d="M480 504L480 512" class="ln"/>
+<path d="M493.6 504L493.6 508" class="ln"/>
+<path d="M507.2 504L507.2 508" class="ln"/>
+<path d="M520.8 504L520.8 508" class="ln"/>
+<path d="M534.4 504L534.4 508" class="ln"/>
+<path d="M548 504L548 508" class="ln"/>
+<path d="M561.6 504L561.6 508" class="ln"/>
+<path d="M575.2 504L575.2 508" class="ln"/>
+<path d="M588.8 504L588.8 512" class="ln"/>
+<path d="M602.4 504L602.4 508" class="ln"/>
+<path d="M616 504L616 508" class="ln"/>
+<path d="M629.6 504L629.6 508" class="ln"/>
+<path d="M643.2 504L643.2 508" class="ln"/>
+<path d="M656.8 504L656.8 508" class="ln"/>
+<path d="M670.4 504L670.4 508" class="ln"/>
+<path d="M684 504L684 508" class="ln"/>
+<path d="M697.6 504L697.6 512" class="ln"/>
+<path d="M711.2 504L711.2 508" class="ln"/>
+<path d="M724.8 504L724.8 508" class="ln"/>
+<path d="M738.4 504L738.4 508" class="ln"/>
+<path d="M752 504L752 508" class="ln"/>
+<path d="M765.6 504L765.6 508" class="ln"/>
+<path d="M779.2 504L779.2 508" class="ln"/>
+<path d="M792.8 504L792.8 508" class="ln"/>
+<path d="M806.4 504L806.4 512" class="ln"/>
+<path d="M820 504L820 508" class="ln"/>
+<path d="M833.6 504L833.6 508" class="ln"/>
+<path d="M847.2 504L847.2 508" class="ln"/>
+<path d="M860.8 504L860.8 508" class="ln"/>
+<path d="M874.4 504L874.4 508" class="ln"/>
+<path d="M888 504L888 508" class="ln"/>
+<path d="M901.6 504L901.6 508" class="ln"/>
+<path d="M915.2 504L915.2 512" class="ln"/>
+<text x="44.8" y="526" font-size="11.5" class="ink" text-anchor="middle">−32</text>
+<text x="153.6" y="526" font-size="11.5" class="ink" text-anchor="middle">−24</text>
+<text x="262.4" y="526" font-size="11.5" class="ink" text-anchor="middle">−16</text>
+<text x="371.2" y="526" font-size="11.5" class="ink" text-anchor="middle">−8</text>
+<text x="480" y="526" font-size="11.5" class="ink" text-anchor="middle">0</text>
+<text x="588.8" y="526" font-size="11.5" class="ink" text-anchor="middle">+8</text>
+<text x="697.6" y="526" font-size="11.5" class="ink" text-anchor="middle">+16</text>
+<text x="806.4" y="526" font-size="11.5" class="ink" text-anchor="middle">+24</text>
+<text x="915.2" y="526" font-size="11.5" class="ink" text-anchor="middle">+32</text>
+<text x="24" y="548" font-size="11.5" class="mut">Lag in samples at 16 kHz (one sample = 62.5 µs)</text>
+<text x="24" y="572" font-size="12" class="mut">The three peaks are from the serial log in the README. The curve is worked out from the pulse drawn in b, not recorded.</text>
 </svg>
